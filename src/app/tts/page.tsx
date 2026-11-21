@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { TTSFactory } from '@/lib/tts/TTSFactory';
+import { cleanPdfText, formatTextForSpeech } from '@/lib/tts/formatTextForSpeech';
 import type { TTSShell } from '@/lib/tts/TTSShell';
 import type { ITTSVoice } from '@/lib/tts/voices/ITTSVoice';
 
@@ -61,7 +62,7 @@ const Tts: React.FC = () => {
             return;
         }
 
-        const formattedText = _fmtTextForSpeech(textSpeech);
+        const formattedText = formatTextForSpeech(textSpeech);
 
         shellRef.current.speak(formattedText, {
             voiceId: selectedVoice.id,
@@ -99,18 +100,7 @@ const Tts: React.FC = () => {
             return;
         }
 
-        // Clean up PDF text: remove hyphenated line breaks and extra newlines
-        let cleanedText = textSpeech;
-
-        // Remove hyphens at end of lines (PDF word breaks)
-        cleanedText = cleanedText.replaceAll('-\n', '');
-
-        // Replace single newlines with spaces (but preserve double newlines for paragraphs)
-        cleanedText = cleanedText.replace(/([^\n])\n([^\n])/g, '$1 $2');
-
-        // Trim and normalize whitespace
-        const lines = cleanedText.split('\n');
-        cleanedText = lines.map(line => line.trim()).filter(line => line.length > 0).join('\n\n');
+        const cleanedText = cleanPdfText(textSpeech);
 
         navigator.clipboard.writeText(cleanedText);
         alert('Cleaned text copied to clipboard');
@@ -321,55 +311,3 @@ const Tts: React.FC = () => {
 }
 
 export default Tts;
-
-/**
- * Format text for speech synthesis
- * - Strips markdown formatting characters (headings, bold, italic, code, lists, links, tables)
- * - Removes PDF hyphenated line breaks
- * - Normalizes whitespace and newlines
- * - Removes square bracket references [1], [2], etc.
- */
-const _fmtTextForSpeech = (text: string): string => {
-    // Images: keep alt text, discard URL
-    text = text.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1');
-    // Links: keep link text, discard URL
-    text = text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
-    // Fenced code blocks: keep content
-    text = text.replace(/```[^\n]*\n([\s\S]*?)```/g, '$1');
-    // Inline code: keep content
-    text = text.replace(/`([^`]*)`/g, '$1');
-    // Headings: remove leading # symbols
-    text = text.replace(/^#{1,6}\s+/gm, '');
-    // Bold (** or __): keep inner text
-    text = text.replace(/\*\*([\s\S]*?)\*\*/g, '$1');
-    text = text.replace(/__([\s\S]*?)__/g, '$1');
-    // Italic (* or _): keep inner text
-    text = text.replace(/\*([\s\S]*?)\*/g, '$1');
-    text = text.replace(/_([\s\S]*?)_/g, '$1');
-    // Strikethrough
-    text = text.replace(/~~([\s\S]*?)~~/g, '$1');
-    // Blockquotes: remove leading >
-    text = text.replace(/^>\s*/gm, '');
-    // Horizontal rules
-    text = text.replace(/^[-*_]{3,}\s*$/gm, '');
-    // Table separator rows (e.g. |---|---|)
-    text = text.replace(/^\|?[\s\-:|]+\|[\s\-:|]*\|?\s*$/gm, '');
-    // Table pipes: replace with space
-    text = text.replace(/\|/g, ' ');
-    // Unordered list markers (-, *, +)
-    text = text.replace(/^\s*[-*+]\s+/gm, '');
-    // Ordered list markers (1. 2. etc.)
-    text = text.replace(/^\s*\d+\.\s+/gm, '');
-
-    // PDFs have this word-connect over new line
-    text = text.replaceAll("-\n", "");
-
-    // Remove newline for more fluent speech
-    const lectureList = text.split('\n');
-    text = lectureList.map(x => x.trim()).join(' ');
-
-    // Remove any remaining square bracket content (e.g. reference numbers)
-    text = text.replace(/\[[^\]]*\]/g, '');
-
-    return text;
-}

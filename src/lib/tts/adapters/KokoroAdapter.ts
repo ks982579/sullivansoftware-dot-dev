@@ -2,7 +2,9 @@
 
 /// <reference types="@webgpu/types" />
 
-import { KokoroTTS, TextSplitterStream } from "kokoro-js";
+import { KokoroTTS } from "kokoro-js";
+import type { GenerateOptions } from "kokoro-js";
+import { splitIntoChunks } from "../splitIntoChunks";
 import type { ITTSAdapter, IVoiceProvider, TTSSpeakOptions } from "../ITTSAdapter";
 import type { ITTSVoice } from "../voices/ITTSVoice";
 
@@ -80,17 +82,11 @@ export class KokoroAdapter implements ITTSAdapter, IVoiceProvider {
             );
         }
 
-        const splitter = new TextSplitterStream();
-        const stream = this._tts?.stream(
-            splitter,
-            {
-                voice: options.voiceId as Parameters<KokoroTTS["generate"]>[1] extends { voice?: infer V } ? V : never,
-                speed: options.speed,
-            }
-        );
-
-        splitter.push(text); // can push more than once (like for LLM)
-        splitter.close(); // can keep open with 'flush'
+        const tts = this._tts;
+        const voice = options.voiceId as GenerateOptions["voice"];
+        // Our own splitter, not kokoro-js's TextSplitterStream: that one stops splitting after an
+        // unmatched apostrophe (e.g. "authors' rule"), producing chunks Kokoro silently truncates.
+        const chunks = splitIntoChunks(text);
 
         options.onStart?.();
 
@@ -99,8 +95,10 @@ export class KokoroAdapter implements ITTSAdapter, IVoiceProvider {
 
         const produce = async () => {
             try {
-                for await (const { audio } of stream) {
+                for (const chunk of chunks) {
                     // Stop if stop() was called or a newer speak() has started
+                    if (this._stopped || this._generation !== gen) break;
+                    const audio = await tts.generate(chunk, { voice, speed: options.speed });
                     if (this._stopped || this._generation !== gen) break;
                     const blob = audio.toBlob();
                     const url = URL.createObjectURL(blob);

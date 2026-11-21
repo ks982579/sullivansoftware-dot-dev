@@ -20,6 +20,8 @@ npm run build            # Production build
 npm start                # Run production server
 npm run lint             # ESLint check
 npm run typecheck        # TypeScript type checking
+npm test                 # Vitest unit tests (single run)
+npm run test:watch       # Vitest in watch mode
 npm run netlify          # Netlify CLI
 ```
 
@@ -86,6 +88,10 @@ src/
 │   ├── ttsShell.ts         # Module-level lazy singleton: getShell() → shared TTSShell across all pages
 │   └── tts/                # TTS service layer
 │       ├── ITTSAdapter.ts          # ITTSAdapter, TTSSpeakOptions, IVoiceProvider interfaces
+│       ├── splitIntoChunks.ts      # Sentence splitter (Intl.Segmenter) + 300-char length guard for Kokoro
+│       ├── formatTextForSpeech.ts  # Markdown/PDF cleanup before speaking (used by /tts)
+│       ├── *.test.ts               # Vitest unit tests for the two modules above
+│       ├── __fixtures__/           # Test input texts (e.g. the unmatched-apostrophe regression)
 │       ├── TTSShell.ts             # Public API — delegates to active adapter, selectVoice() switches provider
 │       ├── TTSFactory.ts           # Static async factory — constructs a ready TTSShell
 │       ├── adapters/
@@ -193,8 +199,8 @@ src/
 - Voice dropdown lists both browser and Kokoro AI voices; selecting a voice activates the matching adapter via `shell.selectVoice(voice)`
 - Pitch slider is visually disabled when a Kokoro voice is selected (Kokoro ignores pitch)
 - Two text processing modes:
-  - **Copy Cleaned Text**: Removes hyphenated line breaks (`-\n`) and normalizes newlines for general use
-  - **Speech Processing** (`_fmtTextForSpeech`): Strips square bracket references, handles double underscores
+  - **Copy Cleaned Text** (`cleanPdfText`): Same PDF cleanup as speech (rejoins hyphenated words, joins wrapped lines, keeps paragraph breaks) but keeps Markdown and citations
+  - **Speech Processing** (`formatTextForSpeech` in `src/lib/tts/formatTextForSpeech.ts`): Strips Markdown and square bracket references, rejoins PDF line-break hyphens via `rejoinBrokenWords()` ("educa- tion" → "education"; skips "pre- and post-", capitals and digits), joins PDF line wraps, keeps blank-line paragraph breaks as sentence boundaries, and leaves snake_case underscores intact
 - Styled with Japanese Retro theme
 
 **TTS Service Layer (`src/lib/tts/`):**
@@ -203,8 +209,9 @@ src/
 - `BrowserAdapter` — wraps `window.speechSynthesis`; `loadVoices()` tries `getVoices()` synchronously then falls back to `onvoiceschanged` (cross-browser safe)
 - `KokoroAdapter` — wraps `kokoro-js`; lazy model load on first `speak()`:
   - Detects WebGPU via `navigator.gpu.requestAdapter()` and uses `device: "webgpu", dtype: "fp32"` if available; falls back to `device: "wasm", dtype: "q8"`
-  - Uses `TextSplitterStream` + `tts.stream()` to process text sentence-by-sentence, enabling long paragraphs without timeout
-  - Produce/consume queue pattern: `produce()` iterates the async stream and pushes blob-URL playback functions onto `audioQueue`; `consume()` plays them sequentially; both run concurrently via `Promise.all` so the next chunk is being synthesised while the current one plays
+  - Splits text with `splitIntoChunks()` (not kokoro-js's `TextSplitterStream`) and calls `tts.generate()` per chunk. Kokoro silently truncates input over ~510 phoneme tokens, and `TextSplitterStream` stops splitting after an unmatched apostrophe (e.g. "authors' rule"), so the end of long texts was dropped
+  - `splitIntoChunks()` uses `Intl.Segmenter` sentences, rejoins digit-led fragments ("p." + "21)."), and breaks any sentence over 300 chars at `;:,—`, then at spaces
+  - Produce/consume queue pattern: `produce()` generates each chunk and pushes blob-URL playback functions onto `audioQueue`; `consume()` plays them sequentially; both run concurrently via `Promise.all` so the next chunk is being synthesised while the current one plays
   - `stop()` sets `_stopped = true` (breaks the produce loop) and pauses any current `HTMLAudioElement`
   - Voice list is a hardcoded static array — no model load required just to populate the dropdown
 - `VoiceRegistry` — aggregates voices from registered `IVoiceProvider` instances; adding a third TTS provider is a one-line `registry.register()` call
@@ -627,6 +634,7 @@ Target modern browsers (Chrome, Firefox, Safari, Edge) that support:
 
 ## Recent Updates
 
+- **Kokoro truncation fix + Vitest (November 2026):** Long texts read with a Kokoro voice could stop before the end. Cause: kokoro-js's `TextSplitterStream` treats a trailing possessive apostrophe ("authors' ") as an open quote and stops splitting, and Kokoro's tokenizer silently truncates any chunk over ~510 phoneme tokens. `KokoroAdapter` now chunks text itself via `src/lib/tts/splitIntoChunks.ts` (Intl.Segmenter + 300-char length guard) and calls `generate()` per chunk. `_fmtTextForSpeech` moved out of `/tts/page.tsx` to `src/lib/tts/formatTextForSpeech.ts`; it now keeps paragraph breaks, keeps snake_case underscores, and no longer lets list-marker removal swallow the preceding blank line. Added Vitest 5.1.0 (`npm test`, config in `vitest.config.mts`) with unit tests for both modules, including the failing text as a regression fixture. Follow-up: `rejoinBrokenWords()` now handles "word- break" hyphens with a space (common when copying from PDFs), not just `-\n`.
 - **filetts paragraph detection — median spacing heuristic (April 2026):** Fixed paragraph detection in `/tts/filetts`. MuPDF groups entire text columns into a single text block, so the old one-block-per-MuPDF-block logic produced one giant paragraph for all body text. The fix: `beginLine(bbox)` captures each line's y-coordinates; `endTextBlock` computes midpoint-to-midpoint spacings between consecutive lines, finds the **median** spacing, and treats any gap ≥ 1.5× median as a paragraph boundary. This approach is adaptive — it works correctly for single-, 1.5×-, and double-spaced documents without any hard-coded point thresholds. The page was also renamed from `pdftts` to `filetts` to reflect its generic file-type architecture.
 - **TTS integration — Notes, filetts, blogs (April 2026):** Extended the TTS service layer to all reading pages. A new `src/lib/ttsShell.ts` module-level singleton (`getShell()`) provides a single shared `TTSShell` across Notes, pdftts, and blog pages — clicking Start on any block stops whatever is currently playing. The duplicate `SettingsPanel` in pdftts was removed; the Notes `TTSSettings.tsx` component was replaced by a canonical `src/components/TTSSettingsPanel.tsx` that loads both browser and Kokoro voices from the registry and disables the pitch control for AI voices. `ttsStore.ts` was updated to store `voiceId: string | null` instead of the browser-specific `SpeechSynthesisVoice`. Blog post pages now render with `TTSSettingsPanel` and hover-to-speak on all paragraphs and lists, matching the Notes experience. `KokoroAdapter` was also fixed: `_stopped` flag is now reset at the start of each `speak()` call, and `stop()` notifies the interrupted caller via `onError` so UI badges reset correctly.
 - **TTS Service Layer — `/src/lib/tts/` (April 2026):** Decoupled all TTS logic from `/src/app/tts/page.tsx` into a provider-agnostic service layer. `TTSFactory.create()` returns a `TTSShell` backed by a `BrowserAdapter` (wraps `window.speechSynthesis`) and a `KokoroAdapter` (wraps `kokoro-js`). The active adapter is chosen lazily when the user selects a voice. `KokoroAdapter` detects WebGPU at runtime (falls back to WASM), loads the model lazily on first `speak()`, and uses a streaming produce/consume queue to handle long paragraphs without timeout. `ttsStore.ts` was stripped to settings-only — the `SullySoftTTS` proof-of-concept class was removed. The `/tts` page now lists both browser and Kokoro voices; pitch control is disabled when a Kokoro voice is selected.
@@ -663,5 +671,5 @@ The Directory Structure and Recent Updates sections are especially important to 
 - **Todo Feature:** Architecture supports IndexedDB migration path if localStorage limit is reached
 - **Drag-and-Drop:** Uses native HTML5 API; consider react-beautiful-dnd for advanced features if needed
 - **Performance:** Currently no image optimization; consider next/image for future image-heavy content
-- **Testing:** No automated tests configured; consider adding Jest/Vitest for critical paths
+- **Testing:** Vitest is configured (`npm test`), currently covering the TTS text pipeline only (`src/lib/tts/*.test.ts`); extend to other `src/lib` modules as they change. Tests are not yet part of the Netlify build command
 - **Mobile Responsiveness:** Todo and Quiz pages could benefit from mobile-first design improvements for smaller screens
