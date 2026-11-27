@@ -16,7 +16,13 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies. The variable skips a CUDA download in `onnxruntime-node` that otherwise fails on Linux x64 (see "Known Deployment Issues" in `CLAUDE.md`):
+
+```bash
+ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install
+```
+
+Then run the development server:
 
 ```bash
 npm run dev

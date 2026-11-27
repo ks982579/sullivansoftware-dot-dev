@@ -596,6 +596,18 @@ The site is configured for Netlify with:
 
 To deploy locally: `npm run build` then push to git or use Netlify CLI.
 
+### Known Deployment Issues
+
+Most of these trace back to `kokoro-js` → `@huggingface/transformers`, which pulls in **both** `onnxruntime-web` (used by the site in the browser) and `onnxruntime-node` (never used, but installed).
+
+- **`onnxruntime-node` CUDA download 404s during install (November 2026).**
+  - Symptom: Netlify fails at *Install dependencies* with `npm error path .../node_modules/onnxruntime-node` and `Failed to download the binaries: 404 Not Found` for `onnxruntime-linux-x64-gpu-1.21.0.tgz`.
+  - Cause: on Linux x64, `onnxruntime-node`'s postinstall script downloads CUDA binaries from GitHub, and that release asset no longer exists. It surfaced once `package-lock.json` was resynced and started pinning `onnxruntime-node@1.21.0`; before that, the lockfile was missing the kokoro-js dependency tree entirely.
+  - Fix: `ONNXRUNTIME_NODE_INSTALL_CUDA = "skip"` in `[build.environment]` in `netlify.toml`. The script reads this variable first (`node_modules/onnxruntime-node/script/install.js`, `parseInstallCudaFlag()`).
+  - Local installs need the same: `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install` (or pass `--onnxruntime-node-install-cuda=skip`).
+- **Server function bundle over 250 MB (April 2026, commit `a0c6c5e`).** `kokoro-js`, `onnxruntime-web` and `@huggingface/transformers` were bundled into the Netlify server handler. Fixed with `excluded_patterns` under `[functions."___netlify-server-handler"]` in `netlify.toml`. The site runs TTS client-side only, so the server never needs them.
+- **Local `npm install` crashes with `Cannot read properties of null (reading 'edgesOut')`.** This is a bug in npm 10.9.x (bundled with Node 22) when resolving Vitest's optional peer dependencies. Use npm 11 (`npx npm@11.6.2 install ...`) or Node 24, which Netlify uses.
+
 ## File Path Aliases
 
 Configured in `tsconfig.json`:
