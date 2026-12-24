@@ -31,7 +31,7 @@ export const TodoForm = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex gap-3 p-4 bg-paper rounded-lg border-2 border-primary/20 hover:border-primary/30 transition-all duration-200 hover:shadow-md relative group shadow-sm"
+      className="flex flex-wrap sm:flex-nowrap gap-3 p-4 bg-paper rounded-lg border-2 border-primary/20 hover:border-primary/30 transition-all duration-200 hover:shadow-md relative group shadow-sm"
     >
       {/* Subtle corner accent */}
       <div className="absolute -bottom-0.5 -left-0.5 w-4 h-4 border-b-2 border-l-2 border-primary/20 rounded-bl opacity-0 group-hover:opacity-60 transition-opacity duration-200" />
@@ -40,7 +40,7 @@ export const TodoForm = ({
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Add a new item..."
-        className="flex-1 px-4 py-2 bg-background text-text-primary border-2 border-primary/20 rounded focus:outline-none focus:border-primary transition-colors duration-200 shadow-sm"
+        className="flex-1 min-w-0 basis-full sm:basis-0 px-4 py-2 bg-background text-text-primary border-2 border-primary/20 rounded focus:outline-none focus:border-primary transition-colors duration-200 shadow-sm"
       />
 
       {showTypeSelector && (

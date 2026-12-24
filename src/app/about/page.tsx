@@ -43,7 +43,7 @@ const AboutPage = (): React.JSX.Element => {
             <section className="flex-grow py-16 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-5xl mx-auto space-y-16">
                     {/* Introduction with Image */}
-                    <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
                         <div
                             className={`space-y-4 transition-all duration-700 delay-200 ${isVisible
                                 ? "opacity-100 translate-x-0"

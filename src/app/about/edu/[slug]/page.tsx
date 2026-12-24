@@ -137,7 +137,7 @@ const EducationDetailPage = ({
               <span className="text-2xl">📚</span>
               Courses & Specializations
             </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {education.courses.map((course, index) => (
                 <div
                   key={course.id}
@@ -150,12 +150,12 @@ const EducationDetailPage = ({
                     transitionDelay: `${400 + index * 50}ms`,
                   }}
                 >
-                  <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 mb-3">
                     <h3 className="text-lg font-bold text-text-primary leading-tight flex-1">
                       {course.name}
                     </h3>
                     {course.specialization && (
-                      <span className="px-2 py-1 bg-accent-orange/10 text-accent-orange text-xs font-semibold rounded-full whitespace-nowrap">
+                      <span className="px-2 py-1 bg-accent-orange/10 text-accent-orange text-xs font-semibold rounded-full sm:whitespace-nowrap">
                         {course.specialization}
                       </span>
                     )}

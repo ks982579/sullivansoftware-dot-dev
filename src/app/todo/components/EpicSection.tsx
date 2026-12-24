@@ -107,7 +107,7 @@ export const EpicSection = ({
       <div className="mb-4">
         <div
           onClick={() => setIsExpanded(!isExpanded)}
-          className={`flex items-start gap-3 w-full p-4 border-2 rounded-lg transition-all duration-200 cursor-pointer group ${
+          className={`flex flex-wrap sm:flex-nowrap items-start gap-3 w-full p-4 border-2 rounded-lg transition-all duration-200 cursor-pointer group ${
             epic.completed
               ? 'bg-text-primary/5 border-primary/20 hover:border-primary/40'
               : 'bg-primary/5 hover:bg-primary/10 border-primary/30 hover:border-primary/50'
@@ -138,7 +138,7 @@ export const EpicSection = ({
             aria-label={`Mark ${epic.title} as ${epic.completed ? 'incomplete' : 'complete'}`}
           />
 
-          <div className="text-left flex-1">
+          <div className="text-left flex-1 min-w-0 basis-1/2 sm:basis-0 break-words">
             {isEditing ? (
               <input
                 autoFocus
@@ -168,7 +168,7 @@ export const EpicSection = ({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-2 ml-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+          <div className="flex gap-2 ml-auto sm:ml-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -414,7 +414,7 @@ const StorySection = ({
     <div className="mb-4 border-l-4 border-secondary/30 pl-4">
       <div
         onClick={() => setIsExpanded(!isExpanded)}
-        className={`flex items-start gap-3 w-full p-3 border-2 rounded transition-all duration-200 cursor-pointer group ${
+        className={`flex flex-wrap sm:flex-nowrap items-start gap-3 w-full p-3 border-2 rounded transition-all duration-200 cursor-pointer group ${
           story.completed
             ? 'bg-text-primary/5 border-primary/20 hover:border-primary/40'
             : 'bg-secondary/5 hover:bg-secondary/10 border-secondary/20 hover:border-secondary/40'
@@ -445,7 +445,7 @@ const StorySection = ({
           aria-label={`Mark ${story.title} as ${story.completed ? 'incomplete' : 'complete'}`}
         />
 
-        <div className="text-left flex-1">
+        <div className="text-left flex-1 min-w-0 basis-1/2 sm:basis-0 break-words">
           {isEditing ? (
             <input
               autoFocus
@@ -472,7 +472,7 @@ const StorySection = ({
           </div>
         </div>
 
-        <div className="flex gap-1 ml-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+        <div className="flex gap-1 ml-auto sm:ml-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
           <button
             onClick={(e) => {
               e.stopPropagation();

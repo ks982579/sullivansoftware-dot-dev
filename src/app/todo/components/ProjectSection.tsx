@@ -106,7 +106,7 @@ export const ProjectSection = ({
       <div className="mb-6">
         <div
           onClick={() => setIsExpanded(!isExpanded)}
-          className={`flex items-start gap-3 w-full p-4 border-2 rounded-lg transition-all duration-200 cursor-pointer group ${
+          className={`flex flex-wrap sm:flex-nowrap items-start gap-3 w-full p-4 border-2 rounded-lg transition-all duration-200 cursor-pointer group ${
             project.completed
               ? 'bg-text-primary/5 border-primary/20 hover:border-primary/40'
               : 'bg-primary/10 hover:bg-primary/15 border-primary/40 hover:border-primary/60'
@@ -137,7 +137,7 @@ export const ProjectSection = ({
             aria-label={`Mark ${project.title} as ${project.completed ? 'incomplete' : 'complete'}`}
           />
 
-          <div className="text-left flex-1">
+          <div className="text-left flex-1 min-w-0 basis-1/2 sm:basis-0 break-words">
             {isEditing ? (
               <input
                 autoFocus
@@ -167,7 +167,7 @@ export const ProjectSection = ({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-2 ml-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+          <div className="flex gap-2 ml-auto sm:ml-2 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
             <button
               onClick={(e) => {
                 e.stopPropagation();

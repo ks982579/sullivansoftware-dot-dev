@@ -11,6 +11,11 @@ describe('extractFromText', () => {
         ]);
     });
 
+    it('splits text with Windows line endings', () => {
+        const { blocks } = extractFromText('First\r\nstill first\r\n\r\nSecond');
+        expect(blocks.map((block) => block.type === 'text' && block.text)).toEqual(['First\nstill first', 'Second']);
+    });
+
     it('returns no blocks for blank text', () => {
         expect(extractFromText(' \n\n ').blocks).toEqual([]);
     });
