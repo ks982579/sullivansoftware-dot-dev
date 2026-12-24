@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const EMPTY_MODULE = "./src/lib/empty-module.ts";
 
 const nextConfig: NextConfig = {
+    images: {
+        loader: "custom",
+        loaderFile: "./src/lib/imageLoader.ts",
+    },
+
     // Turbopack (used by `next dev --turbopack`) needs its own alias config —
     // the webpack() function below does NOT apply to Turbopack.
     turbopack: {

@@ -86,6 +86,7 @@ src/
 │   ├── useQuizzes.ts       # Custom React hook for quiz CRUD operations
 │   ├── quizTypes.ts        # TypeScript interfaces for Quiz, Questions, Answers, Templates
 │   ├── quizTemplates.ts    # Server-side reader for quiz template JSON files
+│   ├── imageLoader.ts      # next/image loader: Netlify Image CDN in production, original file in development
 │   ├── ttsStore.ts         # Module-level singleton for shared TTS settings (voiceId, rate, pitch) — all TTS pages
 │   ├── ttsShell.ts         # Module-level lazy singleton: getShell() → shared TTSShell across all pages
 │   ├── documents/          # Document parsing for /x-to-speech/file (PDF via mupdf, plain text)
@@ -594,6 +595,13 @@ The site is configured for Netlify with:
 
 To deploy locally: `npm run build` then push to git or use Netlify CLI.
 
+### Images
+
+- Files under `public/images/` are tracked with **Git LFS** (`.gitattributes`) and stored on GitHub. No `.lfsconfig` is needed: LFS uses the GitHub remote by default.
+- One-time setup per machine: install `git-lfs`, then run `git lfs install` and `git lfs pull`. Without it, images are ~130-byte pointer files and look broken locally. **Never run `git lfs migrate`**: it rewrites history.
+- The 7 original images are still served by **Netlify Large Media**, deprecated since September 2023. New images go to GitHub LFS only; check the first one on a Netlify preview, as this is untested.
+- `next/image` uses `src/lib/imageLoader.ts`, which resizes through Netlify Image CDN (`/.netlify/images`). The built-in optimizer returned "not a valid image" because it read the LFS pointer. Image CDN does not run under `npm run dev` or a local `npm start`.
+
 ### Known Deployment Issues
 
 Most of these trace back to `kokoro-js` → `@huggingface/transformers`, which pulls in **both** `onnxruntime-web` (used by the site in the browser) and `onnxruntime-node` (never used, but installed).
@@ -644,6 +652,7 @@ Target modern browsers (Chrome, Firefox, Safari, Edge) that support:
 
 ## Recent Updates
 
+- **Image loader and phone layout (December 2026):** `next/image` now resizes through Netlify Image CDN, as the built-in optimizer failed on Git LFS images (see Images under Netlify Deployment). About, Todo and education pages no longer overflow on phones. Text files with Windows line endings now split into paragraphs in `/x-to-speech/file`.
 - **Retro Neon theme, nav bar and x-to-speech (December 2026):** Added Retro Neon as the default theme alongside Japanese Retro, with a switch in a new top nav bar. All colours moved to CSS variables, which also fixed `bg-paper` and bare `accent` classes that had never resolved. `/tts` moved to `/x-to-speech/text`; `/tts/filetts` and `/tts/filettsv2` merged into `/x-to-speech/file`, with no redirects. PDF images now appear in reading order instead of at the top of each page. Older entries below use the old routes.
 - **Kokoro truncation fix + Vitest (November 2026):** Long texts read with a Kokoro voice could stop before the end. Cause: kokoro-js's `TextSplitterStream` treats a trailing possessive apostrophe ("authors' ") as an open quote and stops splitting, and Kokoro's tokenizer silently truncates any chunk over ~510 phoneme tokens. `KokoroAdapter` now chunks text itself via `src/lib/tts/splitIntoChunks.ts` (Intl.Segmenter + 300-char length guard) and calls `generate()` per chunk. `_fmtTextForSpeech` moved out of `/tts/page.tsx` to `src/lib/tts/formatTextForSpeech.ts`; it now keeps paragraph breaks, keeps snake_case underscores, and no longer lets list-marker removal swallow the preceding blank line. Added Vitest 5.1.0 (`npm test`, config in `vitest.config.mts`) with unit tests for both modules, including the failing text as a regression fixture. Follow-up: `rejoinBrokenWords()` now handles "word- break" hyphens with a space (common when copying from PDFs), not just `-\n`.
 - **filetts paragraph detection — median spacing heuristic (April 2026):** Fixed paragraph detection in `/tts/filetts`. MuPDF groups entire text columns into a single text block, so the old one-block-per-MuPDF-block logic produced one giant paragraph for all body text. The fix: `beginLine(bbox)` captures each line's y-coordinates; `endTextBlock` computes midpoint-to-midpoint spacings between consecutive lines, finds the **median** spacing, and treats any gap ≥ 1.5× median as a paragraph boundary. This approach is adaptive — it works correctly for single-, 1.5×-, and double-spaced documents without any hard-coded point thresholds. The page was also renamed from `pdftts` to `filetts` to reflect its generic file-type architecture.
@@ -681,6 +690,6 @@ The Directory Structure and Recent Updates sections are especially important to 
 - **Quiz Feature:** Architecture supports IndexedDB migration path if localStorage limit is reached; future enhancements could include more question types (true/false, fill-in-blank, matching), automated short/long answer grading (keyword matching, fuzzy matching, AI-based scoring), quiz attempt history tracking, and customizable rubrics for long answer questions
 - **Todo Feature:** Architecture supports IndexedDB migration path if localStorage limit is reached
 - **Drag-and-Drop:** Uses native HTML5 API; consider react-beautiful-dnd for advanced features if needed
-- **Performance:** Currently no image optimization; consider next/image for future image-heavy content
+- **Performance:** Use `next/image` for new images so they are resized by Netlify Image CDN
 - **Testing:** Vitest is configured (`npm test`), currently covering the TTS text pipeline (`src/lib/tts`), document parsing (`src/lib/documents`) and theme logic (`src/theme`); extend to other `src/lib` modules as they change. Tests are not yet part of the Netlify build command
 - **Mobile Responsiveness:** Todo and Quiz pages could benefit from mobile-first design improvements for smaller screens
