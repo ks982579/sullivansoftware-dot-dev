@@ -54,7 +54,7 @@ export default function QuizOptions({
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg border-2 border-primary/30 p-6 max-w-lg w-full shadow-2xl">
+      <div className="bg-paper rounded-lg border-2 border-primary/30 p-6 max-w-lg w-full shadow-2xl">
         <h2 className="text-2xl font-bold text-secondary mb-6">Quiz Options</h2>
 
         {/* Randomize */}
@@ -101,7 +101,7 @@ export default function QuizOptions({
                 value={mcCustomCount}
                 onChange={(e) => setMcCustomCount(parseInt(e.target.value) || 1)}
                 disabled={mcCountType === 'all'}
-                className="w-20 p-1 border-2 border-primary/20 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-20 p-1 border-2 border-primary/20 rounded disabled:opacity-50 disabled:cursor-not-allowed bg-background text-text-primary"
               />
             </label>
           </div>
@@ -137,7 +137,7 @@ export default function QuizOptions({
                 value={saCustomCount}
                 onChange={(e) => setSaCustomCount(parseInt(e.target.value) || 1)}
                 disabled={saCountType === 'all'}
-                className="w-20 p-1 border-2 border-primary/20 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-20 p-1 border-2 border-primary/20 rounded disabled:opacity-50 disabled:cursor-not-allowed bg-background text-text-primary"
               />
             </label>
           </div>
@@ -173,7 +173,7 @@ export default function QuizOptions({
                 value={laCustomCount}
                 onChange={(e) => setLaCustomCount(parseInt(e.target.value) || 1)}
                 disabled={laCountType === 'all'}
-                className="w-20 p-1 border-2 border-primary/20 rounded disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-20 p-1 border-2 border-primary/20 rounded disabled:opacity-50 disabled:cursor-not-allowed bg-background text-text-primary"
               />
             </label>
           </div>
@@ -183,13 +183,13 @@ export default function QuizOptions({
         <div className="flex gap-4">
           <button
             onClick={handleStart}
-            className="flex-1 px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90"
+            className="flex-1 px-6 py-3 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90"
           >
             Start Quiz
           </button>
           <button
             onClick={onCancel}
-            className="flex-1 px-6 py-3 bg-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-400"
+            className="flex-1 px-6 py-3 bg-text-primary/10 text-text-primary font-semibold rounded-lg hover:bg-text-primary/20"
           >
             Cancel
           </button>

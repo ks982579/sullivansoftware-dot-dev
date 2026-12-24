@@ -50,16 +50,8 @@ function TTSList({ tag: Tag, children }: TTSListProps) {
         ref={listRef as any}
         className={
           active
-            ? 'rounded-lg border-2 px-3 py-1 -mx-3 -my-1 transition-all duration-200'
+            ? 'speak-outline rounded-lg border-2 px-3 py-1 -mx-3 -my-1 transition-all duration-200'
             : 'transition-all duration-200'
-        }
-        style={
-          active
-            ? {
-                borderColor: 'rgba(88, 28, 135, 0.7)',
-                boxShadow: '0 0 8px 2px rgba(139, 92, 246, 0.35)',
-              }
-            : undefined
         }
       >
         {children}
@@ -70,20 +62,20 @@ function TTSList({ tag: Tag, children }: TTSListProps) {
           {!speaking ? (
             <button
               onClick={handleStart}
-              className="px-3 py-0.5 text-xs font-semibold rounded border border-purple-700/60 text-purple-800 bg-purple-50 hover:bg-purple-100 transition-colors"
+              className="px-3 py-0.5 text-xs font-semibold rounded border border-speak/60 text-speak bg-speak/10 hover:bg-speak/20 transition-colors"
             >
               ▶ Start
             </button>
           ) : (
             <button
               onClick={handleStop}
-              className="px-3 py-0.5 text-xs font-semibold rounded border border-purple-700/60 text-purple-800 bg-purple-100 hover:bg-purple-200 transition-colors"
+              className="px-3 py-0.5 text-xs font-semibold rounded border border-speak/60 text-speak bg-speak/10 hover:bg-speak/20 transition-colors"
             >
               ■ Stop
             </button>
           )}
           {speaking && (
-            <span className="text-xs text-purple-600 self-center animate-pulse">
+            <span className="text-xs text-speak self-center animate-pulse">
               speaking…
             </span>
           )}

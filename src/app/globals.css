@@ -2,14 +2,69 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Japanese Retro Theme Variables */
-:root {
-  --background: #FFF8DC;
-  --foreground: #2C1810;
-  --primary: #8B4513;
-  --secondary: #2F4F4F;
-  --accent-orange: #FF6F00;
-  --paper: #FFFAF0;
+/* Colours are RGB channels so Tailwind opacity modifiers (bg-primary/20) keep working */
+:root,
+[data-theme="japanese-retro"] {
+  color-scheme: light;
+  --color-primary: 139 69 19;
+  --color-primary-light: 193 154 107;
+  --color-primary-dark: 92 46 10;
+  --color-secondary: 47 79 79;
+  --color-secondary-light: 82 127 127;
+  --color-secondary-dark: 28 48 48;
+  --color-accent-orange: 255 111 0;
+  --color-accent-blue: 2 136 209;
+  --color-accent-green: 56 142 60;
+  --color-background: 255 248 220;
+  --color-paper: 255 250 240;
+  --color-text: 44 24 16;
+  --color-text-muted: 92 64 51;
+  --color-on-primary: 255 255 255;
+  --color-on-secondary: 255 255 255;
+  --color-on-accent: 255 255 255;
+  --color-footer: 47 79 79;
+  --color-on-footer: 255 255 255;
+  --color-danger: 198 40 40;
+  --color-success: 46 125 50;
+  --color-warning: 161 98 7;
+  --color-on-status: 255 255 255;
+  --color-code: 249 250 251;
+  --color-speak: 88 28 135;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-head: var(--font-body);
+  --speak-glow: rgba(139, 92, 246, 0.35);
+}
+
+[data-theme="retro-neon"] {
+  color-scheme: dark;
+  --color-primary: 255 111 174;
+  --color-primary-light: 255 214 234;
+  --color-primary-dark: 255 111 174;
+  --color-secondary: 95 215 232;
+  --color-secondary-light: 95 215 232;
+  --color-secondary-dark: 43 35 82;
+  --color-accent-orange: 255 190 107;
+  --color-accent-blue: 174 150 255;
+  --color-accent-green: 95 215 232;
+  --color-background: 12 9 24;
+  --color-paper: 20 16 41;
+  --color-text: 216 210 238;
+  --color-text-muted: 147 137 187;
+  --color-on-primary: 12 9 24;
+  --color-on-secondary: 12 9 24;
+  --color-on-accent: 12 9 24;
+  --color-footer: 20 16 41;
+  --color-on-footer: 216 210 238;
+  --color-danger: 255 122 122;
+  --color-success: 95 215 232;
+  --color-warning: 255 190 107;
+  --color-on-status: 12 9 24;
+  --color-code: 10 7 22;
+  --color-speak: 174 150 255;
+  --font-body: var(--font-plex), system-ui, sans-serif;
+  --font-head: var(--font-audiowide), var(--font-body);
+  --font-neon: var(--font-monoton), var(--font-head);
+  --speak-glow: rgba(174, 150, 255, 0.3);
 }
 
 * {
@@ -18,10 +73,125 @@
   box-sizing: border-box;
 }
 
-body {
+/* html prefix outranks MUI's CssBaseline, which renders the default theme until hydration */
+html body {
   overflow-x: hidden;
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-text));
+  font-family: var(--font-body);
+}
+
+.page-grid {
+  background-image:
+    linear-gradient(rgb(var(--color-primary) / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-primary) / 0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-attachment: fixed;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(var(--color-primary)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-primary)) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.speak-outline {
+  border-color: rgb(var(--color-speak) / 0.7);
+  box-shadow: 0 0 8px 2px var(--speak-glow);
+}
+
+/* Retro Neon signature pieces */
+[data-theme="retro-neon"] .hero-backdrop {
+  top: auto;
+  left: -20%;
+  right: -20%;
+  height: 260px;
+  opacity: 0.9;
+  transform: perspective(380px) rotateX(58deg);
+  transform-origin: bottom;
+}
+
+[data-theme="retro-neon"] .hero-backdrop .hero-grid {
+  background:
+    linear-gradient(to top, transparent, rgb(var(--color-background)) 92%),
+    repeating-linear-gradient(to right, rgba(174, 150, 255, 0.5) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(to bottom, rgba(255, 111, 174, 0.45) 0 1px, transparent 1px 28px);
+}
+
+[data-theme="retro-neon"] :is(h1, h2, h3) {
+  font-family: var(--font-head);
+  font-weight: 400;
+}
+
+/* Audiowide is much wider than Inter, so long titles need a smaller size on phones */
+@media (max-width: 640px) {
+  [data-theme="retro-neon"] h1 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  [data-theme="retro-neon"] h2 {
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+}
+
+[data-theme="retro-neon"] h1.neon-title {
+  font-family: var(--font-neon);
+  font-size: clamp(2.1rem, 7vw, 4.4rem);
+  line-height: 1.05;
+  word-spacing: 0.25em;
+  color: #ffd6ea;
+  text-shadow: 0 0 6px rgba(255, 111, 174, 0.55), 0 0 22px rgba(255, 111, 174, 0.28);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="retro-neon"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 0, 0, 0.14) 3px 4px);
+}
+
+[data-theme="retro-neon"] .prose {
+  --tw-prose-body: rgb(var(--color-text));
+  --tw-prose-headings: rgb(var(--color-primary));
+  --tw-prose-lead: rgb(var(--color-text));
+  --tw-prose-links: rgb(var(--color-primary));
+  --tw-prose-bold: rgb(var(--color-text));
+  --tw-prose-counters: rgb(var(--color-text-muted));
+  --tw-prose-bullets: rgb(var(--color-primary));
+  --tw-prose-hr: #2b2352;
+  --tw-prose-quotes: rgb(var(--color-text));
+  --tw-prose-quote-borders: rgb(var(--color-accent-blue));
+  --tw-prose-captions: rgb(var(--color-text-muted));
+  --tw-prose-code: #f3e9ff;
+  --tw-prose-pre-code: #f3e9ff;
+  --tw-prose-pre-bg: rgb(var(--color-code));
+  --tw-prose-th-borders: #2b2352;
+  --tw-prose-td-borders: #2b2352;
+}
+
+/* Overrides atom-one-light.css, which MdxContent loads for the light theme */
+[data-theme="retro-neon"] .hljs { color: #f3e9ff; background: transparent; }
+[data-theme="retro-neon"] :is(.hljs-comment, .hljs-quote) { color: rgb(var(--color-text-muted)); }
+[data-theme="retro-neon"] :is(.hljs-keyword, .hljs-doctag, .hljs-formula, .hljs-selector-tag) { color: rgb(var(--color-primary)); }
+[data-theme="retro-neon"] :is(.hljs-string, .hljs-regexp, .hljs-addition, .hljs-meta .hljs-string) { color: rgb(var(--color-secondary)); }
+[data-theme="retro-neon"] :is(.hljs-number, .hljs-literal, .hljs-type, .hljs-attr, .hljs-variable, .hljs-template-variable, .hljs-selector-class, .hljs-selector-attr, .hljs-selector-pseudo) { color: rgb(var(--color-accent-orange)); }
+[data-theme="retro-neon"] :is(.hljs-title, .hljs-built_in, .hljs-section, .hljs-name, .hljs-symbol, .hljs-bullet, .hljs-link, .hljs-meta, .hljs-selector-id) { color: rgb(var(--color-accent-blue)); }
+[data-theme="retro-neon"] :is(.hljs-deletion, .hljs-subst) { color: rgb(var(--color-danger)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .night-sky {

@@ -109,14 +109,14 @@ export const EpicSection = ({
           onClick={() => setIsExpanded(!isExpanded)}
           className={`flex items-start gap-3 w-full p-4 border-2 rounded-lg transition-all duration-200 cursor-pointer group ${
             epic.completed
-              ? 'bg-gray-100 border-gray-300 hover:border-gray-400'
+              ? 'bg-text-primary/5 border-primary/20 hover:border-primary/40'
               : 'bg-primary/5 hover:bg-primary/10 border-primary/30 hover:border-primary/50'
           }`}
         >
           <svg
             className={`w-6 h-6 flex-shrink-0 mt-0.5 transition-transform duration-200 ${
               isExpanded ? 'rotate-90' : ''
-            } ${epic.completed ? 'text-gray-400' : 'text-primary'}`}
+            } ${epic.completed ? 'text-text-secondary' : 'text-primary'}`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -149,11 +149,11 @@ export const EpicSection = ({
                   if (e.key === 'Enter') handleSaveEdit();
                   if (e.key === 'Escape') setIsEditing(false);
                 }}
-                className="w-full px-3 py-2 border-2 border-primary/30 rounded bg-white text-primary focus:outline-none focus:border-primary font-bold text-lg"
+                className="w-full px-3 py-2 border-2 border-primary/30 rounded bg-background text-primary focus:outline-none focus:border-primary font-bold text-lg"
                 placeholder="Epic name..."
               />
             ) : (
-              <h3 className={`text-lg font-bold ${epic.completed ? 'line-through text-gray-400' : 'text-primary'}`}>
+              <h3 className={`text-lg font-bold ${epic.completed ? 'line-through text-text-secondary' : 'text-primary'}`}>
                 {epic.title}
               </h3>
             )}
@@ -161,7 +161,7 @@ export const EpicSection = ({
               <span className="px-3 py-1 text-xs font-semibold rounded border-2 bg-primary/10 border-primary text-primary">
                 Epic
               </span>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-text-secondary">
                 {stories.length} items
               </span>
             </div>
@@ -174,7 +174,7 @@ export const EpicSection = ({
                 e.stopPropagation();
                 setIsEditing(true);
               }}
-              className="p-2 text-gray-500 hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200"
+              className="p-2 text-text-secondary hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200"
               title="Rename epic"
               aria-label="Rename"
               type="button"
@@ -198,7 +198,7 @@ export const EpicSection = ({
                 e.stopPropagation();
                 onArchive(epic.id);
               }}
-              className="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded transition-colors duration-200"
+              className="p-2 text-text-secondary hover:text-primary hover:bg-primary/10 rounded transition-colors duration-200"
               title="Archive"
               aria-label="Archive epic"
               type="button"
@@ -224,7 +224,7 @@ export const EpicSection = ({
                   onDelete(epic.id);
                 }
               }}
-              className="p-2 text-gray-500 hover:text-accent hover:bg-accent/10 rounded transition-colors duration-200"
+              className="p-2 text-text-secondary hover:text-accent hover:bg-accent/10 rounded transition-colors duration-200"
               title="Delete"
               aria-label="Delete epic"
               type="button"
@@ -416,14 +416,14 @@ const StorySection = ({
         onClick={() => setIsExpanded(!isExpanded)}
         className={`flex items-start gap-3 w-full p-3 border-2 rounded transition-all duration-200 cursor-pointer group ${
           story.completed
-            ? 'bg-gray-100 border-gray-300 hover:border-gray-400'
+            ? 'bg-text-primary/5 border-primary/20 hover:border-primary/40'
             : 'bg-secondary/5 hover:bg-secondary/10 border-secondary/20 hover:border-secondary/40'
         }`}
       >
         <svg
           className={`w-5 h-5 flex-shrink-0 mt-0.5 transition-transform duration-200 ${
             isExpanded ? 'rotate-90' : ''
-          } ${story.completed ? 'text-gray-400' : 'text-secondary'}`}
+          } ${story.completed ? 'text-text-secondary' : 'text-secondary'}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -456,11 +456,11 @@ const StorySection = ({
                 if (e.key === 'Enter') handleSaveEdit();
                 if (e.key === 'Escape') setIsEditing(false);
               }}
-              className="w-full px-3 py-2 border-2 border-secondary/30 rounded bg-white text-secondary focus:outline-none focus:border-secondary font-semibold"
+              className="w-full px-3 py-2 border-2 border-secondary/30 rounded bg-background text-secondary focus:outline-none focus:border-secondary font-semibold"
               placeholder="Story name..."
             />
           ) : (
-            <h4 className={`font-semibold ${story.completed ? 'line-through text-gray-400' : 'text-secondary'}`}>
+            <h4 className={`font-semibold ${story.completed ? 'line-through text-text-secondary' : 'text-secondary'}`}>
               {story.title}
             </h4>
           )}
@@ -468,7 +468,7 @@ const StorySection = ({
             <span className="px-2 py-0.5 text-xs font-semibold rounded border bg-secondary/10 border-secondary text-secondary">
               Story
             </span>
-            <span className="text-xs text-gray-500">{tasks.length} tasks</span>
+            <span className="text-xs text-text-secondary">{tasks.length} tasks</span>
           </div>
         </div>
 
@@ -478,7 +478,7 @@ const StorySection = ({
               e.stopPropagation();
               setIsEditing(true);
             }}
-            className="p-1 text-gray-500 hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200"
+            className="p-1 text-text-secondary hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200"
             title="Rename story"
             aria-label="Rename"
             type="button"
@@ -502,7 +502,7 @@ const StorySection = ({
               e.stopPropagation();
               onArchive(story.id);
             }}
-            className="p-1 text-gray-500 hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200"
+            className="p-1 text-text-secondary hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200"
             title="Archive"
             aria-label="Archive story"
             type="button"
@@ -528,7 +528,7 @@ const StorySection = ({
                 onDelete(story.id);
               }
             }}
-            className="p-1 text-gray-500 hover:text-accent hover:bg-accent/10 rounded transition-colors duration-200"
+            className="p-1 text-text-secondary hover:text-accent hover:bg-accent/10 rounded transition-colors duration-200"
             title="Delete"
             aria-label="Delete story"
             type="button"

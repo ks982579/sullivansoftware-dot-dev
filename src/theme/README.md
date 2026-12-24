@@ -1,60 +1,34 @@
-# Japanese Retro Theme
+# Themes
 
-## Design Concept
-Inspired by 1980s Japanese consumer electronics (Sony Walkman era), vintage Tokyo aesthetics, and retro futurism. Clean, minimal, warm, and nostalgic.
+The site has two themes. `data-theme` on `<html>` selects one, and the nav bar button switches it.
 
-## Color Palette
+| Theme | `data-theme` | Role |
+|---|---|---|
+| Retro Neon | `retro-neon` | Dark, the default |
+| Japanese Retro | `japanese-retro` | Light |
 
-### Primary Colors
-- **Primary**: `#8B4513` (Saddle Brown) - Vintage leather/wood tones
-- **Primary Light**: `#C19A6B` (Tan)
-- **Primary Dark**: `#5C2E0A` (Deep Brown)
+## Files
 
-### Secondary Colors
-- **Secondary**: `#2F4F4F` (Dark Slate Gray) - Vintage electronics
-- **Secondary Light**: `#527F7F`
-- **Secondary Dark**: `#1C3030` (Deep Forest)
+- `src/app/globals.css`: colour values per theme, plus Retro Neon fonts, title glow and scanlines
+- `tailwind.config.ts`: maps token classes to those variables
+- `themeName.ts`: theme names, storage key (`theme`) and the script that applies the saved theme before first paint
+- `useThemeName.ts`: `useThemeName()` and `setThemeName()`
+- `theme.ts`: MUI palettes, which repeat the values in `globals.css`
 
-### Accent Colors
-- **Orange**: `#FF6F00` (Burnt Orange) - Retro warm accent
-- **Blue**: `#0288D1` (Retro Tech Blue)
-- **Green**: `#388E3C` (Forest Green)
+## Rule: never hardcode a colour
 
-### Background Colors
-- **Background**: `#FFF8DC` (Cornsilk) - Warm vintage paper
-- **Paper**: `#FFFAF0` (Floral White) - Slightly warmer white
+Use token classes, never `text-white`, `bg-gray-100` or hex values. All tokens accept opacity, such as `bg-primary/20`.
 
-### Text Colors
-- **Primary Text**: `#2C1810` (Very Dark Brown - almost black)
-- **Secondary Text**: `#5C4033` (Medium Brown)
-
-## Typography
-- **Font Family**: Inter (clean, modern, geometric)
-- **Headings**: Bold, tight letter-spacing for impact
-- **Body**: 1.7 line-height for readability
-
-## Usage
-
-### With Material UI
-```tsx
-import { Button } from '@mui/material';
-
-<Button variant="contained" color="primary">
-  Click Me
-</Button>
-```
-
-### With Tailwind
-```tsx
-<div className="bg-primary text-white">
-  <h1 className="text-primary">Hello</h1>
-  <p className="text-text-secondary">Description</p>
-</div>
-```
-
-## Design Principles
-1. **Warmth**: Use warm tones (browns, tans, oranges)
-2. **Simplicity**: Clean layouts, minimal decoration
-3. **Nostalgia**: Subtle retro touches without being kitsch
-4. **Readability**: High contrast, generous spacing
-5. **Consistency**: Same colors across MUI and Tailwind
+| Need | Class |
+|---|---|
+| Page and card surfaces | `bg-background`, `bg-paper` |
+| Body and muted text | `text-text-primary`, `text-text-secondary` |
+| Brand colours | `primary`, `secondary`, `accent-orange`, `accent-blue`, `accent-green` |
+| Text on a solid brand fill | `text-on-primary`, `text-on-secondary`, `text-on-accent` |
+| Status | `danger`, `success`, `warning`, with `text-on-status` on a solid fill |
+| Tinted status panel | `bg-danger/10 border-danger/40 text-danger` |
+| Neutral button | `bg-text-primary/10 text-text-primary hover:bg-text-primary/20` |
+| Code background | `bg-code` |
+| Text-to-speech controls | `speak`, and `speak-outline` for the active glow |
+| Page grid background | `page-grid` |
+| Glowing main page title | `neon-title` on the `h1`; not for blog, note or quiz titles |

@@ -44,14 +44,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8" style={{
-      backgroundImage: `
-        linear-gradient(rgba(139, 69, 19, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(139, 69, 19, 0.08) 1px, transparent 1px)
-      `,
-      backgroundSize: "50px 50px",
-      backgroundAttachment: "fixed",
-    }}>
+    <main className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8 page-grid">
       <article className="max-w-4xl mx-auto">
         {/* Back to blogs link */}
         <Link

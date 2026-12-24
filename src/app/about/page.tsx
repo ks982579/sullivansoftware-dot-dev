@@ -18,16 +18,7 @@ const AboutPage = (): React.JSX.Element => {
             <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-paper">
                 {/* Subtle retro grid background */}
                 <div className="absolute inset-0 opacity-[0.03]">
-                    <div
-                        className="w-full h-full"
-                        style={{
-                            backgroundImage: `
-                linear-gradient(var(--primary) 1px, transparent 1px),
-                linear-gradient(90deg, var(--primary) 1px, transparent 1px)
-              `,
-                            backgroundSize: "50px 50px",
-                        }}
-                    />
+                    <div className="w-full h-full hero-grid" />
                 </div>
 
                 <div className="relative max-w-5xl mx-auto">
@@ -37,7 +28,7 @@ const AboutPage = (): React.JSX.Element => {
                             : "opacity-0 translate-y-4"
                             }`}
                     >
-                        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-text-primary mb-4">
+                        <h1 className="neon-title text-4xl sm:text-5xl md:text-6xl font-bold text-text-primary mb-4">
                             About Me
                         </h1>
                         <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-6" />
@@ -321,7 +312,7 @@ const AboutPage = (): React.JSX.Element => {
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                             <Link
                                 href="/projects"
-                                className="group w-full sm:w-auto px-8 py-4 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 border-2 border-primary"
+                                className="group w-full sm:w-auto px-8 py-4 bg-primary text-on-primary font-semibold rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 border-2 border-primary"
                             >
                                 <span className="flex items-center justify-center gap-2">
                                     View My Work

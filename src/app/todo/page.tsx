@@ -121,14 +121,7 @@ export default function TodoPage() {
   };
 
   return (
-    <main className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8" style={{
-      backgroundImage: `
-        linear-gradient(rgba(139, 69, 19, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(139, 69, 19, 0.08) 1px, transparent 1px)
-      `,
-      backgroundSize: "50px 50px",
-      backgroundAttachment: "fixed",
-    }}>
+    <main className="min-h-screen bg-background page-grid py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8 animate-fade-in relative">
@@ -137,7 +130,7 @@ export default function TodoPage() {
           {/* Corner Accent - Top Right */}
           <div className="absolute -top-4 -right-4 w-8 h-8 border-t-4 border-r-4 border-primary opacity-40" />
 
-          <h1 className="text-4xl sm:text-5xl font-bold text-primary mb-4">
+          <h1 className="neon-title text-4xl sm:text-5xl font-bold text-primary mb-4">
             My Tasks
           </h1>
           <p className="text-lg text-text-secondary mb-4">

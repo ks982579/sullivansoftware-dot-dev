@@ -2,15 +2,18 @@
 
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
-import { theme } from "@/theme/theme";
+import { muiThemes } from "@/theme/theme";
+import { useThemeName } from "@/theme/useThemeName";
 
 export default function ThemeProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const themeName = useThemeName();
+
   return (
-    <MuiThemeProvider theme={theme}>
+    <MuiThemeProvider theme={muiThemes[themeName]}>
       <CssBaseline />
       {children}
     </MuiThemeProvider>

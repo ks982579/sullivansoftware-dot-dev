@@ -1,57 +1,57 @@
-import { createTheme } from "@mui/material/styles";
+import { createTheme, type PaletteOptions, type Theme, type ThemeOptions } from "@mui/material/styles";
+import type { ThemeName } from "./themeName";
 
-// Japanese Retro Theme
-// Inspired by: 1980s Sony tech, vintage Tokyo neon, retro futurism
-// Color palette: Warm creams, deep burgundy, forest green, burnt orange accents
-
-export const theme = createTheme({
-  palette: {
-    mode: "light",
-    primary: {
-      main: "#8B4513", // Saddle brown - vintage leather/wood tones
-      light: "#C19A6B", // Tan - lighter retro beige
-      dark: "#5C2E0A", // Dark brown
-      contrastText: "#FFF8DC", // Cornsilk - soft off-white
-    },
-    secondary: {
-      main: "#2F4F4F", // Dark slate gray - vintage electronics
-      light: "#527F7F", // Lighter slate
-      dark: "#1C3030", // Deep forest
-      contrastText: "#FFFFFF",
-    },
-    error: {
-      main: "#D32F2F", // Keep standard for accessibility
-    },
-    warning: {
-      main: "#FF6F00", // Burnt orange - retro warm accent
-    },
-    info: {
-      main: "#0288D1", // Retro tech blue
-    },
-    success: {
-      main: "#388E3C", // Forest green
-    },
-    background: {
-      default: "#FFF8DC", // Cornsilk - warm vintage paper
-      paper: "#FFFAF0", // Floral white - slightly warmer
-    },
-    text: {
-      primary: "#2C1810", // Very dark brown - almost black
-      secondary: "#5C4033", // Medium brown
-    },
+// MUI cannot parse CSS variables in a palette, so these repeat the values in globals.css
+const japaneseRetroPalette: PaletteOptions = {
+  mode: "light",
+  primary: {
+    main: "#8B4513", // Saddle brown - vintage leather/wood tones
+    light: "#C19A6B", // Tan - lighter retro beige
+    dark: "#5C2E0A", // Dark brown
+    contrastText: "#FFF8DC", // Cornsilk - soft off-white
   },
+  secondary: {
+    main: "#2F4F4F", // Dark slate gray - vintage electronics
+    light: "#527F7F", // Lighter slate
+    dark: "#1C3030", // Deep forest
+    contrastText: "#FFFFFF",
+  },
+  error: {
+    main: "#D32F2F", // Keep standard for accessibility
+  },
+  warning: {
+    main: "#FF6F00", // Burnt orange - retro warm accent
+  },
+  info: {
+    main: "#0288D1", // Retro tech blue
+  },
+  success: {
+    main: "#388E3C", // Forest green
+  },
+  background: {
+    default: "#FFF8DC", // Cornsilk - warm vintage paper
+    paper: "#FFFAF0", // Floral white - slightly warmer
+  },
+  text: {
+    primary: "#2C1810", // Very dark brown - almost black
+    secondary: "#5C4033", // Medium brown
+  },
+};
+const retroNeonPalette: PaletteOptions = {
+  mode: "dark",
+  primary: { main: "#ff6fae", contrastText: "#0c0918" },
+  secondary: { main: "#5fd7e8", contrastText: "#0c0918" },
+  error: { main: "#ff7a7a" },
+  warning: { main: "#ffbe6b" },
+  info: { main: "#ae96ff" },
+  success: { main: "#5fd7e8" },
+  background: { default: "#0c0918", paper: "#141029" },
+  text: { primary: "#d8d2ee", secondary: "#9389bb" },
+};
+
+const sharedOptions: ThemeOptions = {
   typography: {
-    fontFamily: [
-      // Modern clean fonts with a retro geometric feel
-      "Inter",
-      "-apple-system",
-      "BlinkMacSystemFont",
-      '"Segoe UI"',
-      "Roboto",
-      '"Helvetica Neue"',
-      "Arial",
-      "sans-serif",
-    ].join(","),
+    fontFamily: "var(--font-body)",
     h1: {
       fontWeight: 700,
       fontSize: "3.5rem",
@@ -145,33 +145,9 @@ export const theme = createTheme({
       },
     },
   },
-});
+};
 
-// Tailwind theme extension for consistency
-export const tailwindTheme = {
-  colors: {
-    primary: {
-      DEFAULT: "#8B4513",
-      light: "#C19A6B",
-      dark: "#5C2E0A",
-    },
-    secondary: {
-      DEFAULT: "#2F4F4F",
-      light: "#527F7F",
-      dark: "#1C3030",
-    },
-    accent: {
-      orange: "#FF6F00",
-      blue: "#0288D1",
-      green: "#388E3C",
-    },
-    background: {
-      DEFAULT: "#FFF8DC",
-      paper: "#FFFAF0",
-    },
-    text: {
-      primary: "#2C1810",
-      secondary: "#5C4033",
-    },
-  },
+export const muiThemes: Record<ThemeName, Theme> = {
+  "retro-neon": createTheme({ ...sharedOptions, palette: retroNeonPalette }),
+  "japanese-retro": createTheme({ ...sharedOptions, palette: japaneseRetroPalette }),
 };

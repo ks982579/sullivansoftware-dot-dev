@@ -40,14 +40,14 @@ export const TodoForm = ({
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Add a new item..."
-        className="flex-1 px-4 py-2 bg-white border-2 border-primary/20 rounded focus:outline-none focus:border-primary transition-colors duration-200 shadow-sm"
+        className="flex-1 px-4 py-2 bg-background text-text-primary border-2 border-primary/20 rounded focus:outline-none focus:border-primary transition-colors duration-200 shadow-sm"
       />
 
       {showTypeSelector && (
         <select
           value={type}
           onChange={(e) => setType(e.target.value as TodoType)}
-          className="px-4 py-2 bg-white border-2 border-primary/20 rounded focus:outline-none focus:border-primary transition-colors duration-200 text-text-primary font-medium shadow-sm"
+          className="px-4 py-2 bg-background border-2 border-primary/20 rounded focus:outline-none focus:border-primary transition-colors duration-200 text-text-primary font-medium shadow-sm"
         >
           <option value="project">Project</option>
           <option value="epic">Epic</option>
@@ -59,7 +59,7 @@ export const TodoForm = ({
       <button
         type="submit"
         disabled={!title.trim()}
-        className="px-6 py-2 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md disabled:hover:translate-y-0 disabled:hover:scale-100 flex-shrink-0"
+        className="px-6 py-2 bg-primary text-on-primary font-semibold rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md disabled:hover:translate-y-0 disabled:hover:scale-100 flex-shrink-0"
       >
         Add
       </button>

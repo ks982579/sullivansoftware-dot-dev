@@ -50,13 +50,13 @@ export const ArchiveSection = ({
           </svg>
           <span>Archive</span>
         </button>
-        <span className="text-sm font-medium text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+        <span className="text-sm font-medium text-text-secondary bg-text-primary/5 px-3 py-1 rounded-full">
           {archivedTodos.length}
         </span>
       </div>
 
       {isExpanded && (
-        <div className="space-y-3 bg-gray-50 rounded-lg p-4 border-2 border-gray-200/50">
+        <div className="space-y-3 bg-text-primary/5 rounded-lg p-4 border-2 border-primary/20">
           {archivedTodos.map((todo) => (
             <div key={todo.id} className="flex items-start gap-3">
               <div className="flex-1">
@@ -71,7 +71,7 @@ export const ArchiveSection = ({
               </div>
               <button
                 onClick={() => onRestore(todo.id)}
-                className="mt-1 p-2 text-gray-500 hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200 flex-shrink-0"
+                className="mt-1 p-2 text-text-secondary hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200 flex-shrink-0"
                 title="Restore from archive"
                 aria-label="Restore"
                 type="button"

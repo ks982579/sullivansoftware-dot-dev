@@ -56,7 +56,7 @@ export default function Timer({ onTimeUpdate }: TimerProps) {
       </div>
       <button
         onClick={() => setIsPaused(!isPaused)}
-        className="px-3 py-1 bg-primary text-white text-sm rounded hover:bg-primary/90"
+        className="px-3 py-1 bg-primary text-on-primary text-sm rounded hover:bg-primary/90"
       >
         {isPaused ? 'Resume' : 'Pause'}
       </button>

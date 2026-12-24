@@ -180,7 +180,7 @@ export default function CreateQuizPage() {
   return (
     <div className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-secondary mb-8">Create New Quiz</h1>
+        <h1 className="neon-title text-4xl font-bold text-secondary mb-8">Create New Quiz</h1>
 
         {!currentQuizId ? (
           <div className="p-6 bg-paper rounded-lg border-2 border-primary/20">
@@ -190,7 +190,7 @@ export default function CreateQuizPage() {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none"
+                className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none bg-background text-text-primary"
                 placeholder="Enter quiz title..."
               />
             </div>
@@ -199,14 +199,14 @@ export default function CreateQuizPage() {
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none"
+                className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none bg-background text-text-primary"
                 rows={3}
                 placeholder="Enter quiz description..."
               />
             </div>
             <button
               onClick={handleCreateQuiz}
-              className="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90"
+              className="px-6 py-3 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90"
             >
               Continue to Add Questions
             </button>
@@ -232,19 +232,19 @@ export default function CreateQuizPage() {
                   <div className="flex gap-4 mb-4">
                     <button
                       onClick={() => setAddingQuestionType('multiplechoice')}
-                      className="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90"
+                      className="px-6 py-3 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90"
                     >
                       Multiple Choice
                     </button>
                     <button
                       onClick={() => setAddingQuestionType('shortanswer')}
-                      className="px-6 py-3 bg-accent-orange text-white font-semibold rounded-lg hover:bg-accent-orange/90"
+                      className="px-6 py-3 bg-accent-orange text-on-accent font-semibold rounded-lg hover:bg-accent-orange/90"
                     >
                       Short Answer
                     </button>
                     <button
                       onClick={() => setAddingQuestionType('longanswer')}
-                      className="px-6 py-3 bg-secondary text-white font-semibold rounded-lg hover:bg-secondary/90"
+                      className="px-6 py-3 bg-secondary text-on-secondary font-semibold rounded-lg hover:bg-secondary/90"
                     >
                       Long Answer
                     </button>
@@ -252,7 +252,7 @@ export default function CreateQuizPage() {
                   <div className="pt-4 border-t border-primary/10">
                     <button
                       onClick={() => setShowImportModal(true)}
-                      className="px-6 py-3 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600"
+                      className="px-6 py-3 bg-accent-blue text-on-accent font-semibold rounded-lg hover:bg-accent-blue/90"
                     >
                       Import JSON
                     </button>
@@ -351,13 +351,13 @@ export default function CreateQuizPage() {
             <div className="flex gap-4">
               <button
                 onClick={handleFinish}
-                className="px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90"
+                className="px-8 py-3 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90"
               >
                 Finish Quiz
               </button>
               <button
                 onClick={() => router.push('/quiz-app')}
-                className="px-8 py-3 bg-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-400"
+                className="px-8 py-3 bg-text-primary/10 text-text-primary font-semibold rounded-lg hover:bg-text-primary/20"
               >
                 Cancel
               </button>

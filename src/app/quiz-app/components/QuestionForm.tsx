@@ -116,7 +116,7 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
         <textarea
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none"
+          className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none bg-background text-text-primary"
           rows={3}
           placeholder="Enter your question..."
           required
@@ -126,13 +126,13 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
       {type === 'multiplechoice' ? (
         <>
           <div className="mb-4">
-            <label className="block text-sm font-medium mb-2 text-green-700">
+            <label className="block text-sm font-medium mb-2 text-success">
               Correct Answer
             </label>
             <textarea
               value={correct}
               onChange={(e) => setCorrect(e.target.value)}
-              className="w-full p-3 border-2 border-green-300 rounded-lg focus:border-green-500 focus:outline-none whitespace-pre-wrap"
+              className="w-full p-3 border-2 border-success/40 rounded-lg focus:border-success focus:outline-none whitespace-pre-wrap bg-background text-text-primary"
               rows={2}
               placeholder="Enter the correct answer..."
               required
@@ -140,7 +140,7 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
           </div>
 
           <div className="mb-4">
-            <label className="block text-sm font-medium mb-2 text-red-700">
+            <label className="block text-sm font-medium mb-2 text-danger">
               Incorrect Answers (min 1 required)
             </label>
             {incorrectOptions.map((option, index) => (
@@ -148,7 +148,7 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
                 <textarea
                   value={option}
                   onChange={(e) => handleIncorrectChange(index, e.target.value)}
-                  className="flex-1 p-3 border-2 border-red-200 rounded-lg focus:border-red-400 focus:outline-none whitespace-pre-wrap"
+                  className="flex-1 p-3 border-2 border-danger/40 rounded-lg focus:border-danger focus:outline-none whitespace-pre-wrap bg-background text-text-primary"
                   rows={2}
                   placeholder={`Incorrect option ${index + 1}...`}
                 />
@@ -156,7 +156,7 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
                   <button
                     type="button"
                     onClick={() => handleRemoveIncorrectOption(index)}
-                    className="px-3 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                    className="px-3 py-2 bg-danger text-on-status rounded-lg hover:bg-danger/90"
                   >
                     Remove
                   </button>
@@ -166,7 +166,7 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
             <button
               type="button"
               onClick={handleAddIncorrectOption}
-              className="mt-2 px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400"
+              className="mt-2 px-4 py-2 bg-text-primary/10 text-text-primary rounded-lg hover:bg-text-primary/20"
             >
               Add Another Option
             </button>
@@ -178,7 +178,7 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
           <textarea
             value={correct}
             onChange={(e) => setCorrect(e.target.value)}
-            className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none whitespace-pre-wrap"
+            className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none whitespace-pre-wrap bg-background text-text-primary"
             rows={4}
             placeholder="Enter the correct answer..."
             required
@@ -191,7 +191,7 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
             <textarea
               value={correct}
               onChange={(e) => setCorrect(e.target.value)}
-              className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none whitespace-pre-wrap"
+              className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none whitespace-pre-wrap bg-background text-text-primary"
               rows={6}
               placeholder="Enter the correct answer..."
               required
@@ -204,7 +204,7 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
               min="1"
               value={totalPoints}
               onChange={(e) => setTotalPoints(parseInt(e.target.value) || 1)}
-              className="w-32 p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none"
+              className="w-32 p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none bg-background text-text-primary"
               required
             />
           </div>
@@ -214,14 +214,14 @@ export default function QuestionForm({ type, existingQuestion, onSave, onCancel 
       <div className="flex gap-2">
         <button
           type="submit"
-          className="px-6 py-2 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90"
+          className="px-6 py-2 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90"
         >
           Save
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400"
+          className="px-6 py-2 bg-text-primary/10 text-text-primary rounded-lg hover:bg-text-primary/20"
         >
           Cancel
         </button>

@@ -119,7 +119,7 @@ export default function QuestionImportModal({ onImport, onCancel }: QuestionImpo
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg border-2 border-primary/30 p-6 max-w-3xl w-full shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-paper rounded-lg border-2 border-primary/30 p-6 max-w-3xl w-full shadow-2xl max-h-[90vh] overflow-y-auto">
         <h2 className="text-2xl font-bold text-secondary mb-4">Import Questions from JSON</h2>
 
         <div className="mb-4">
@@ -166,7 +166,7 @@ export default function QuestionImportModal({ onImport, onCancel }: QuestionImpo
             type="file"
             accept=".json,application/json"
             onChange={handleFileUpload}
-            className="w-full p-2 border-2 border-primary/20 rounded-lg"
+            className="w-full p-2 border-2 border-primary/20 rounded-lg bg-background text-text-primary"
           />
         </div>
 
@@ -179,14 +179,14 @@ export default function QuestionImportModal({ onImport, onCancel }: QuestionImpo
               setJsonInput(e.target.value);
               setError('');
             }}
-            className="w-full h-64 p-3 border-2 border-primary/20 rounded-lg font-mono text-sm focus:border-primary focus:outline-none"
+            className="w-full h-64 p-3 border-2 border-primary/20 rounded-lg font-mono text-sm focus:border-primary focus:outline-none bg-background text-text-primary"
             placeholder="Paste JSON here..."
           />
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-red-100 border-2 border-red-300 rounded-lg">
-            <p className="text-red-700 text-sm">{error}</p>
+          <div className="mb-4 p-3 bg-danger/10 border-2 border-danger/40 rounded-lg">
+            <p className="text-danger text-sm">{error}</p>
           </div>
         )}
 
@@ -195,13 +195,13 @@ export default function QuestionImportModal({ onImport, onCancel }: QuestionImpo
           <button
             onClick={validateAndImport}
             disabled={!jsonInput.trim()}
-            className="flex-1 px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 px-6 py-3 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Import Questions
           </button>
           <button
             onClick={onCancel}
-            className="flex-1 px-6 py-3 bg-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-400"
+            className="flex-1 px-6 py-3 bg-text-primary/10 text-text-primary font-semibold rounded-lg hover:bg-text-primary/20"
           >
             Cancel
           </button>

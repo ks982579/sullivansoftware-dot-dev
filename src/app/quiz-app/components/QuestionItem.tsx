@@ -69,7 +69,7 @@ export default function QuestionItem({
           <button
             onClick={onMoveUp}
             disabled={index === 0}
-            className="px-2 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 disabled:opacity-30 disabled:cursor-not-allowed text-xs"
+            className="px-2 py-1 bg-text-primary/10 text-text-primary rounded hover:bg-text-primary/20 disabled:opacity-30 disabled:cursor-not-allowed text-xs"
             title="Move up"
           >
             ▲
@@ -77,7 +77,7 @@ export default function QuestionItem({
           <button
             onClick={onMoveDown}
             disabled={index === total - 1}
-            className="px-2 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 disabled:opacity-30 disabled:cursor-not-allowed text-xs"
+            className="px-2 py-1 bg-text-primary/10 text-text-primary rounded hover:bg-text-primary/20 disabled:opacity-30 disabled:cursor-not-allowed text-xs"
             title="Move down"
           >
             ▼
@@ -90,29 +90,29 @@ export default function QuestionItem({
             <p className="font-semibold text-secondary">
               {index + 1}. {question.question}
             </p>
-            <span className="text-xs px-2 py-1 bg-accent-orange/20 text-accent-orange rounded">
+            <span className="text-xs px-2 py-1 bg-accent-orange/20 text-text-primary rounded">
               {type === 'multiplechoice' ? 'Multiple Choice' : type === 'shortanswer' ? 'Short Answer' : 'Long Answer'}
             </span>
           </div>
 
           {isMultipleChoice && (
             <div className="mt-2 text-sm">
-              <p className="text-green-700 font-medium whitespace-pre-wrap">✓ {question.choices.correct}</p>
+              <p className="text-success font-medium whitespace-pre-wrap">✓ {question.choices.correct}</p>
               {question.choices.incorrect.map((option, idx) => (
-                <p key={idx} className="text-red-700 whitespace-pre-wrap">✗ {option}</p>
+                <p key={idx} className="text-danger whitespace-pre-wrap">✗ {option}</p>
               ))}
             </div>
           )}
 
           {isShortAnswer && (
             <div className="mt-2 text-sm">
-              <p className="text-green-700 font-medium whitespace-pre-wrap">Answer: {question.answer}</p>
+              <p className="text-success font-medium whitespace-pre-wrap">Answer: {question.answer}</p>
             </div>
           )}
 
           {isLongAnswer && (
             <div className="mt-2 text-sm">
-              <p className="text-green-700 font-medium whitespace-pre-wrap">Answer: {question.answer}</p>
+              <p className="text-success font-medium whitespace-pre-wrap">Answer: {question.answer}</p>
               <p className="text-primary font-medium mt-1">Total Points: {question.totalPoints}</p>
             </div>
           )}
@@ -121,13 +121,13 @@ export default function QuestionItem({
           <div className="flex gap-2 mt-3">
             <button
               onClick={() => setIsEditing(true)}
-              className="px-3 py-1 bg-blue-500 text-white text-sm rounded hover:bg-blue-600"
+              className="px-3 py-1 bg-accent-blue text-on-accent text-sm rounded hover:bg-accent-blue/90"
             >
               Edit
             </button>
             <button
               onClick={handleDelete}
-              className="px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600"
+              className="px-3 py-1 bg-danger text-on-status text-sm rounded hover:bg-danger/90"
             >
               Delete
             </button>

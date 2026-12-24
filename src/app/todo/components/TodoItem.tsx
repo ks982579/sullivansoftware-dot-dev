@@ -21,7 +21,7 @@ const typeColors = {
   project: 'bg-primary/20 border-primary text-primary font-bold',
   epic: 'bg-primary/10 border-primary text-primary',
   story: 'bg-secondary/10 border-secondary text-secondary',
-  task: 'bg-accent/10 border-accent text-accent',
+  task: 'bg-accent/10 border-accent text-text-primary',
 };
 
 const typeLabels = {
@@ -79,7 +79,7 @@ export const TodoItem = ({
       className={`
         p-4 rounded-lg border-2 transition-all duration-200 select-none relative shadow-sm
         ${isDragging ? 'opacity-50 scale-95' : 'opacity-100'}
-        ${todo.completed ? 'bg-gray-100 border-gray-300 shadow-sm' : 'bg-paper border-primary/20 hover:border-primary/40 hover:shadow-md'}
+        ${todo.completed ? 'bg-text-primary/5 border-primary/20 shadow-sm' : 'bg-paper border-primary/20 hover:border-primary/40 hover:shadow-md'}
         ${draggable ? 'cursor-move' : 'cursor-default'}
       `}
     >
@@ -107,7 +107,7 @@ export const TodoItem = ({
                 onChange={(e) => setEditTitle(e.target.value)}
                 onBlur={handleSaveEdit}
                 onKeyDown={handleKeyDown}
-                className="w-full px-3 py-2 border-2 border-primary/30 rounded bg-white text-text-primary focus:outline-none focus:border-primary resize-none"
+                className="w-full px-3 py-2 border-2 border-primary/30 rounded bg-background text-text-primary focus:outline-none focus:border-primary resize-none"
                 placeholder="Enter task description..."
                 rows={4}
                 style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}
@@ -119,7 +119,7 @@ export const TodoItem = ({
                 onChange={(e) => setEditTitle(e.target.value)}
                 onBlur={handleSaveEdit}
                 onKeyDown={handleKeyDown}
-                className="w-full px-3 py-2 border-2 border-primary/30 rounded bg-white text-text-primary focus:outline-none focus:border-primary"
+                className="w-full px-3 py-2 border-2 border-primary/30 rounded bg-background text-text-primary focus:outline-none focus:border-primary"
                 placeholder="Enter name..."
               />
             )
@@ -131,7 +131,7 @@ export const TodoItem = ({
               <p
                 className={`text-base font-medium break-words whitespace-pre-wrap ${
                   todo.completed
-                    ? 'line-through text-gray-500'
+                    ? 'line-through text-text-secondary'
                     : 'text-text-primary'
                 }`}
               >
@@ -155,7 +155,7 @@ export const TodoItem = ({
           {/* Archive Button */}
           <button
             onClick={() => onArchive(todo.id)}
-            className="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded transition-colors duration-200"
+            className="p-2 text-text-secondary hover:text-primary hover:bg-primary/10 rounded transition-colors duration-200"
             title={todo.completed ? 'Remove to archive' : 'Complete and archive'}
             aria-label="Archive"
           >
@@ -181,7 +181,7 @@ export const TodoItem = ({
                 onDelete(todo.id);
               }
             }}
-            className="p-2 text-gray-500 hover:text-accent hover:bg-accent/10 rounded transition-colors duration-200"
+            className="p-2 text-text-secondary hover:text-accent hover:bg-accent/10 rounded transition-colors duration-200"
             title="Delete permanently"
             aria-label="Delete"
           >

@@ -1,14 +1,15 @@
 # sullivansoftware-dot-dev
 
-Kevin Sullivan's portfolio website built with Next.js 15, featuring a Japanese Retro design theme.
+Kevin Sullivan's portfolio website built with Next.js 15, with two switchable themes: Retro Neon (default) and Japanese Retro.
 
 ## Features
 
 - **Portfolio & Projects** - Showcase of software engineering projects
 - **Blog** - Technical blog posts with MDX support and syntax highlighting
 - **Todo List** - Hierarchical todo management with workspaces (Project → Epic → Story → Task)
-- **Text-to-Speech** - Browser-based TTS tool with PDF text cleanup utilities
-- **Japanese Retro Theme** - Custom design system inspired by 1980s Sony aesthetics
+- **Text to Speech** (`/x-to-speech/text`) - Browser-based TTS tool with PDF text cleanup utilities
+- **File to Speech** (`/x-to-speech/file`) - Listen to PDF, plain text and Markdown files block by block
+- **Two Themes** - Retro Neon (dark) and Japanese Retro (light); see `src/theme/README.md`
 
 ## Next Intro
 

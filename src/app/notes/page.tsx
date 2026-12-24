@@ -6,15 +6,7 @@ export default function NotesPage() {
 
   return (
     <main
-      className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8"
-      style={{
-        backgroundImage: `
-          linear-gradient(rgba(139, 69, 19, 0.08) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(139, 69, 19, 0.08) 1px, transparent 1px)
-        `,
-        backgroundSize: "50px 50px",
-        backgroundAttachment: "fixed",
-      }}
+      className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8 page-grid"
     >
       <div className="max-w-5xl mx-auto">
         {/* Header with Japanese Retro Corner Accents */}
@@ -22,7 +14,7 @@ export default function NotesPage() {
           <div className="absolute -top-4 -left-4 w-8 h-8 border-t-4 border-l-4 border-accent-blue opacity-40" />
           <div className="absolute -top-4 -right-4 w-8 h-8 border-t-4 border-r-4 border-accent-blue opacity-40" />
 
-          <h1 className="text-4xl sm:text-5xl font-bold text-accent-blue mb-4">
+          <h1 className="neon-title text-4xl sm:text-5xl font-bold text-accent-blue mb-4">
             Master&apos;s Programme Notes
           </h1>
           <p className="text-lg text-text-secondary mb-4">
@@ -40,7 +32,7 @@ export default function NotesPage() {
             </p>
             <p className="text-text-secondary">
               Add markdown files to{" "}
-              <code className="px-2 py-1 bg-gray-100 rounded text-sm">
+              <code className="px-2 py-1 bg-code rounded text-sm">
                 src/content/notes/[topic]/[subtopic]/
               </code>
             </p>

@@ -108,14 +108,14 @@ export const ProjectSection = ({
           onClick={() => setIsExpanded(!isExpanded)}
           className={`flex items-start gap-3 w-full p-4 border-2 rounded-lg transition-all duration-200 cursor-pointer group ${
             project.completed
-              ? 'bg-gray-100 border-gray-300 hover:border-gray-400'
+              ? 'bg-text-primary/5 border-primary/20 hover:border-primary/40'
               : 'bg-primary/10 hover:bg-primary/15 border-primary/40 hover:border-primary/60'
           }`}
         >
           <svg
             className={`w-7 h-7 flex-shrink-0 mt-0.5 transition-transform duration-200 ${
               isExpanded ? 'rotate-90' : ''
-            } ${project.completed ? 'text-gray-400' : 'text-primary'}`}
+            } ${project.completed ? 'text-text-secondary' : 'text-primary'}`}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -148,11 +148,11 @@ export const ProjectSection = ({
                   if (e.key === 'Enter') handleSaveEdit();
                   if (e.key === 'Escape') setIsEditing(false);
                 }}
-                className="w-full px-3 py-2 border-2 border-primary/30 rounded bg-white text-primary focus:outline-none focus:border-primary font-bold text-xl"
+                className="w-full px-3 py-2 border-2 border-primary/30 rounded bg-background text-primary focus:outline-none focus:border-primary font-bold text-xl"
                 placeholder="Project name..."
               />
             ) : (
-              <h2 className={`text-xl font-bold ${project.completed ? 'line-through text-gray-400' : 'text-primary'}`}>
+              <h2 className={`text-xl font-bold ${project.completed ? 'line-through text-text-secondary' : 'text-primary'}`}>
                 {project.title}
               </h2>
             )}
@@ -160,7 +160,7 @@ export const ProjectSection = ({
               <span className="px-3 py-1 text-xs font-semibold rounded border-2 bg-primary/20 border-primary text-primary">
                 Project
               </span>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-text-secondary">
                 {epics.length} epics
               </span>
             </div>
@@ -173,7 +173,7 @@ export const ProjectSection = ({
                 e.stopPropagation();
                 setIsEditing(true);
               }}
-              className="p-2 text-gray-500 hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200"
+              className="p-2 text-text-secondary hover:text-secondary hover:bg-secondary/10 rounded transition-colors duration-200"
               title="Rename project"
               aria-label="Rename"
               type="button"
@@ -197,7 +197,7 @@ export const ProjectSection = ({
                 e.stopPropagation();
                 onArchive(project.id);
               }}
-              className="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded transition-colors duration-200"
+              className="p-2 text-text-secondary hover:text-primary hover:bg-primary/10 rounded transition-colors duration-200"
               title="Archive"
               aria-label="Archive project"
               type="button"
@@ -223,7 +223,7 @@ export const ProjectSection = ({
                   onDelete(project.id);
                 }
               }}
-              className="p-2 text-gray-500 hover:text-accent hover:bg-accent/10 rounded transition-colors duration-200"
+              className="p-2 text-text-secondary hover:text-accent hover:bg-accent/10 rounded transition-colors duration-200"
               title="Delete"
               aria-label="Delete project"
               type="button"

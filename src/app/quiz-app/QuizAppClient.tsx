@@ -21,7 +21,7 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
     return (
       <div className="min-h-screen bg-background py-12 px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-secondary mb-8">Quiz App</h1>
+          <h1 className="neon-title text-4xl font-bold text-secondary mb-8">Quiz App</h1>
           <p className="text-text-secondary">Loading...</p>
         </div>
       </div>
@@ -113,7 +113,7 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
   return (
     <div className="min-h-screen bg-background py-12 px-4">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold text-secondary mb-8">Quiz App</h1>
+        <h1 className="neon-title text-4xl font-bold text-secondary mb-8">Quiz App</h1>
 
         {/* Create Quiz Section */}
         <section className="mb-12">
@@ -123,13 +123,13 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
             <div className="flex gap-4 mb-6">
               <button
                 onClick={handleCreateQuiz}
-                className="px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-xl transition-all duration-300"
+                className="px-6 py-3 bg-primary text-on-primary font-semibold rounded-lg shadow-md hover:shadow-xl transition-all duration-300"
               >
                 Create New Quiz
               </button>
               <button
                 onClick={() => setShowJSONImport(!showJSONImport)}
-                className="px-6 py-3 bg-accent-orange text-white font-semibold rounded-lg shadow-md hover:shadow-xl transition-all duration-300"
+                className="px-6 py-3 bg-accent-orange text-on-accent font-semibold rounded-lg shadow-md hover:shadow-xl transition-all duration-300"
               >
                 Import from JSON
               </button>
@@ -144,7 +144,7 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
                     <button
                       key={idx}
                       onClick={() => handleLoadTemplate(template)}
-                      className="px-4 py-2 bg-secondary text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
+                      className="px-4 py-2 bg-secondary text-on-secondary text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
                     >
                       {template.title}
                     </button>
@@ -195,16 +195,16 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
                     setJsonInput(e.target.value);
                     setJsonError('');
                   }}
-                  className="w-full h-48 p-3 border-2 border-primary/20 rounded-lg font-mono text-sm"
+                  className="w-full h-48 p-3 border-2 border-primary/20 rounded-lg font-mono text-sm bg-background text-text-primary"
                   placeholder="Paste JSON here..."
                 />
                 {jsonError && (
-                  <p className="text-red-600 mt-2 text-sm">{jsonError}</p>
+                  <p className="text-danger mt-2 text-sm">{jsonError}</p>
                 )}
                 <div className="flex gap-2 mt-4">
                   <button
                     onClick={handleJSONImport}
-                    className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90"
+                    className="px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-primary/90"
                   >
                     Import
                   </button>
@@ -214,7 +214,7 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
                       setJsonInput('');
                       setJsonError('');
                     }}
-                    className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400"
+                    className="px-4 py-2 bg-text-primary/10 text-text-primary rounded-lg hover:bg-text-primary/20"
                   >
                     Cancel
                   </button>
@@ -251,7 +251,7 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
                         <button
                           onClick={() => reorderQuiz(quiz.id, 'up')}
                           disabled={quizIndex === 0}
-                          className="px-2 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 disabled:opacity-30 disabled:cursor-not-allowed text-xs"
+                          className="px-2 py-1 bg-text-primary/10 text-text-primary rounded hover:bg-text-primary/20 disabled:opacity-30 disabled:cursor-not-allowed text-xs"
                           title="Move up"
                         >
                           ▲
@@ -259,7 +259,7 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
                         <button
                           onClick={() => reorderQuiz(quiz.id, 'down')}
                           disabled={quizIndex === quizzes.length - 1}
-                          className="px-2 py-1 bg-gray-300 text-gray-700 rounded hover:bg-gray-400 disabled:opacity-30 disabled:cursor-not-allowed text-xs"
+                          className="px-2 py-1 bg-text-primary/10 text-text-primary rounded hover:bg-text-primary/20 disabled:opacity-30 disabled:cursor-not-allowed text-xs"
                           title="Move down"
                         >
                           ▼
@@ -284,25 +284,25 @@ export default function QuizAppClient({ templates }: QuizAppClientProps) {
                         <div className="flex gap-2 mt-4">
                           <button
                             onClick={() => router.push(`/quiz-app/take/${quiz.id}`)}
-                            className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 font-semibold"
+                            className="px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-primary/90 font-semibold"
                           >
                             Take Quiz
                           </button>
                           <button
                             onClick={() => router.push(`/quiz-app/edit/${quiz.id}`)}
-                            className="px-4 py-2 bg-accent-orange text-white rounded-lg hover:bg-accent-orange/90"
+                            className="px-4 py-2 bg-accent-orange text-on-accent rounded-lg hover:bg-accent-orange/90"
                           >
                             Edit
                           </button>
                           <button
                             onClick={() => handleExportQuiz(quiz.id, quiz.title)}
-                            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+                            className="px-4 py-2 bg-accent-blue text-on-accent rounded-lg hover:bg-accent-blue/90"
                           >
                             Export JSON
                           </button>
                           <button
                             onClick={() => handleDeleteQuiz(quiz.id, quiz.title)}
-                            className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+                            className="px-4 py-2 bg-danger text-on-status rounded-lg hover:bg-danger/90"
                           >
                             Delete
                           </button>

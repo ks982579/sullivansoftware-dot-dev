@@ -13,19 +13,10 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen">
       {/* Hero Section - Japanese Retro */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
+      <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
         {/* Retro Grid Background Pattern */}
-        <div className="absolute inset-0 opacity-[0.08]">
-          <div
-            className="w-full h-full"
-            style={{
-              backgroundImage: `
-                linear-gradient(var(--primary) 1px, transparent 1px),
-                linear-gradient(90deg, var(--primary) 1px, transparent 1px)
-              `,
-              backgroundSize: "50px 50px",
-            }}
-          />
+        <div className="hero-backdrop absolute inset-0 opacity-[0.08]">
+          <div className="w-full h-full hero-grid" />
         </div>
 
         {/* Vintage Corner Accents with staggered fade-in */}
@@ -51,7 +42,7 @@ export default function LandingPage() {
 
           {/* Name with retro styling */}
           <h1
-            className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-4 sm:mb-6 text-text-primary transition-all duration-700 delay-100 ${
+            className={`neon-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-4 sm:mb-6 text-text-primary transition-all duration-700 delay-100 ${
               isVisible
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 translate-y-4"
@@ -90,7 +81,7 @@ export default function LandingPage() {
           >
             <Link
               href="/about"
-              className="group w-full sm:w-auto px-8 py-4 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 border-2 border-primary"
+              className="group w-full sm:w-auto px-8 py-4 bg-primary text-on-primary font-semibold rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 border-2 border-primary"
             >
               <span className="flex items-center justify-center gap-2">
                 About Me
@@ -147,7 +138,26 @@ export default function LandingPage() {
       {/* Quick Links Section */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 bg-paper">
         <div className="max-w-6xl mx-auto">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {/* Speech Tools Card */}
+            <Link
+              href="/x-to-speech"
+              className="group sm:col-span-2 p-6 sm:p-8 bg-background rounded-lg border-2 border-accent-green/20 hover:border-accent-green/50 shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2 hover:scale-[1.02] flex flex-col"
+            >
+              <div className="w-12 h-12 bg-accent-green/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-accent-green/20 group-hover:scale-110 transition-all duration-300">
+                <span className="text-2xl">🔊</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-text-primary mb-3">
+                Text &amp; File to Speech
+              </h3>
+              <p className="text-sm sm:text-base text-text-secondary leading-relaxed mb-4 flex-grow">
+                Listen to pasted text, PDFs and Markdown files. Everything runs in your browser.
+              </p>
+              <span className="text-accent-green font-semibold group-hover:translate-x-2 inline-block transition-transform duration-300">
+                Start listening →
+              </span>
+            </Link>
+
             {/* Projects Card */}
             <Link
               href="/projects"

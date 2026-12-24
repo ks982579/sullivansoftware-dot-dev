@@ -43,7 +43,7 @@ Building a hierarchical todo list page for the sullivansoftware.dev portfolio. I
 
 ### Styling Patterns
 - Card pattern: `p-6 bg-paper rounded-lg border-2 border-primary/20`
-- Button pattern: `px-8 py-4 bg-primary text-white rounded-lg shadow-md hover:shadow-xl`
+- Button pattern: `px-8 py-4 bg-primary text-on-primary rounded-lg shadow-md hover:shadow-xl`
 - Transitions: `transition-all duration-300`
 - Border radius: 4-8px
 

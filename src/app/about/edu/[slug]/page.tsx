@@ -53,16 +53,7 @@ const EducationDetailPage = ({
       {/* Hero Section */}
       <section className="relative py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-paper">
         <div className="absolute inset-0 opacity-[0.03]">
-          <div
-            className="w-full h-full"
-            style={{
-              backgroundImage: `
-                linear-gradient(var(--primary) 1px, transparent 1px),
-                linear-gradient(90deg, var(--primary) 1px, transparent 1px)
-              `,
-              backgroundSize: "50px 50px",
-            }}
-          />
+          <div className="w-full h-full hero-grid" />
         </div>
 
         <div className="relative max-w-5xl mx-auto">
@@ -187,7 +178,7 @@ const EducationDetailPage = ({
           >
             <Link
               href="/about"
-              className="inline-block px-8 py-4 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 border-2 border-primary"
+              className="inline-block px-8 py-4 bg-primary text-on-primary font-semibold rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 border-2 border-primary"
             >
               Back to About
             </Link>

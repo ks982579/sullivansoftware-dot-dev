@@ -70,7 +70,7 @@ export const WorkspaceTabs = ({
                   if (e.key === 'Enter') handleSaveRename(workspace.id);
                   if (e.key === 'Escape') setRenamingId(null);
                 }}
-                className="px-2 py-1 border border-primary/30 rounded text-sm focus:outline-none focus:border-primary"
+                className="px-2 py-1 border border-primary/30 rounded bg-background text-text-primary text-sm focus:outline-none focus:border-primary"
                 onClick={(e) => e.stopPropagation()}
               />
             ) : (
@@ -87,7 +87,7 @@ export const WorkspaceTabs = ({
                 <div className="flex gap-1">
                   <button
                     onClick={() => handleRenameWorkspace(workspace.id, workspace.name)}
-                    className="p-1 text-gray-500 hover:text-secondary hover:bg-secondary/10 rounded transition-colors"
+                    className="p-1 text-text-secondary hover:text-secondary hover:bg-secondary/10 rounded transition-colors"
                     title="Rename workspace"
                     aria-label="Rename"
                     type="button"
@@ -109,7 +109,7 @@ export const WorkspaceTabs = ({
                           onDeleteWorkspace(workspace.id);
                         }
                       }}
-                      className="p-1 text-gray-500 hover:text-accent hover:bg-accent/10 rounded transition-colors"
+                      className="p-1 text-text-secondary hover:text-accent hover:bg-accent/10 rounded transition-colors"
                       title="Delete workspace"
                       aria-label="Delete"
                       type="button"
@@ -153,7 +153,7 @@ export const WorkspaceTabs = ({
             value={newWorkspaceName}
             onChange={(e) => setNewWorkspaceName(e.target.value)}
             placeholder="Workspace name..."
-            className="px-3 py-2 border-2 border-primary/30 rounded bg-white text-text-primary focus:outline-none focus:border-primary"
+            className="px-3 py-2 border-2 border-primary/30 rounded bg-background text-text-primary focus:outline-none focus:border-primary"
             onBlur={() => {
               setIsCreating(false);
               setNewWorkspaceName('');
@@ -161,7 +161,7 @@ export const WorkspaceTabs = ({
           />
           <button
             type="submit"
-            className="px-3 py-2 bg-primary text-white font-semibold rounded hover:shadow-lg transition-shadow"
+            className="px-3 py-2 bg-primary text-on-primary font-semibold rounded hover:shadow-lg transition-shadow"
           >
             Add
           </button>

@@ -36,7 +36,7 @@ Of course, neurodivergence also comes with challenges. I've developed strategies
 - **Breaking Down Tasks**: Decomposing large projects into smaller, manageable pieces makes complex work less overwhelming
 - **Tools and Automation**: Leveraging tools like linters, formatters, and automated tests reduces the burden of repetitive tasks
 
-This website has a tool I use regularly, [Text-to-Speech](/tts) - which works best with the Chrome browser because it comes with the best voices. Usually reading is a slow process because it is sometimes difficult to ingest the information I read. I can become distracted and find it hard to filter out what is important (because I think everything is important). 
+This website has a tool I use regularly, [Text-to-Speech](/x-to-speech/text) - which works best with the Chrome browser because it comes with the best voices. Usually reading is a slow process because it is sometimes difficult to ingest the information I read. I can become distracted and find it hard to filter out what is important (because I think everything is important). 
 
 ## Why This Matters
 

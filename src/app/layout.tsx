@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Audiowide, IBM_Plex_Sans, Inter, Monoton } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import ThemeProvider from "@/components/ThemeProvider";
+import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import { DEFAULT_THEME, buildThemeInitScript } from "@/theme/themeName";
 import "@/app/globals.css";
 
 const inter = Inter({
@@ -10,6 +12,29 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+const plex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex",
+  display: "swap",
+});
+
+const audiowide = Audiowide({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-audiowide",
+  display: "swap",
+});
+
+const monoton = Monoton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-monoton",
+  display: "swap",
+});
+
+const fontVariables = [inter, plex, audiowide, monoton].map((font) => font.variable).join(" ");
 
 export const metadata: Metadata = {
   title: "Kevin Sullivan | Software Engineer",
@@ -23,10 +48,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} antialiased font-sans`}>
+    // The init script may change data-theme before React hydrates
+    <html lang="en" data-theme={DEFAULT_THEME} className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: buildThemeInitScript() }} />
+      </head>
+      <body className="antialiased font-sans">
         <AppRouterCacheProvider>
           <ThemeProvider>
+            <NavBar />
             {children}
             <Footer />
           </ThemeProvider>

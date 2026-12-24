@@ -6,7 +6,7 @@ import { cleanPdfText, formatTextForSpeech } from '@/lib/tts/formatTextForSpeech
 import type { TTSShell } from '@/lib/tts/TTSShell';
 import type { ITTSVoice } from '@/lib/tts/voices/ITTSVoice';
 
-const Tts: React.FC = () => {
+export default function TextToSpeechPage() {
     const [voices, setVoices] = useState<ITTSVoice[]>([]);
     const [selectedVoice, setSelectedVoice] = useState<ITTSVoice | null>(null);
     const [textSpeech, setTextSpeech] = useState('');
@@ -124,7 +124,7 @@ const Tts: React.FC = () => {
                 <div className="bg-paper rounded-lg border-2 border-primary/20 shadow-lg p-8">
                     {/* Header */}
                     <div className="mb-8">
-                        <h1 className="text-4xl font-bold text-secondary mb-2">Text-to-Speech</h1>
+                        <h1 className="neon-title text-4xl font-bold text-secondary mb-2">Text to Speech</h1>
                         <p className="text-text-secondary">Convert text to speech using your browser&apos;s built-in voices or Kokoro AI</p>
                     </div>
 
@@ -138,7 +138,7 @@ const Tts: React.FC = () => {
                                 id="voices"
                                 value={selectedVoice?.id || ''}
                                 onChange={handleVoiceChange}
-                                className="w-full px-4 py-2 border-2 border-primary/30 rounded-lg bg-background focus:border-primary focus:outline-none transition-colors"
+                                className="w-full px-4 py-2 border-2 border-primary/30 rounded-lg bg-background text-text-primary focus:border-primary focus:outline-none transition-colors"
                             >
                                 {voices.length === 0 ? (
                                     <option>Loading voices...</option>
@@ -207,7 +207,7 @@ const Tts: React.FC = () => {
                                 placeholder="Type or paste your text here..."
                                 onChange={handleTextChange}
                                 value={textSpeech}
-                                className="w-full px-4 py-3 border-2 border-primary/30 rounded-lg bg-background focus:border-primary focus:outline-none transition-colors resize-y"
+                                className="w-full px-4 py-3 border-2 border-primary/30 rounded-lg bg-background text-text-primary focus:border-primary focus:outline-none transition-colors resize-y"
                             />
                         </div>
 
@@ -217,7 +217,7 @@ const Tts: React.FC = () => {
                                 type="button"
                                 onClick={onSpeak}
                                 disabled={!textSpeech.trim() || (isSpeaking && !isPaused)}
-                                className="px-6 py-2 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                                className="px-6 py-2 bg-primary text-on-primary font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                             >
                                 Speak
                             </button>
@@ -225,7 +225,7 @@ const Tts: React.FC = () => {
                                 type="button"
                                 onClick={onPause}
                                 disabled={!isSpeaking || isPaused}
-                                className="px-6 py-2 bg-accent-orange text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-accent-orange/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                                className="px-6 py-2 bg-accent-orange text-on-accent font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-accent-orange/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                             >
                                 Pause
                             </button>
@@ -233,7 +233,7 @@ const Tts: React.FC = () => {
                                 type="button"
                                 onClick={onResume}
                                 disabled={!isPaused}
-                                className="px-6 py-2 bg-accent-blue text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-accent-blue/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                                className="px-6 py-2 bg-accent-blue text-on-accent font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-accent-blue/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                             >
                                 Resume
                             </button>
@@ -241,7 +241,7 @@ const Tts: React.FC = () => {
                                 type="button"
                                 onClick={onStop}
                                 disabled={!isSpeaking}
-                                className="px-6 py-2 bg-secondary text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-secondary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                                className="px-6 py-2 bg-secondary text-on-secondary font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-secondary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                             >
                                 Stop
                             </button>
@@ -254,7 +254,7 @@ const Tts: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={pasteText}
-                                    className="px-6 py-2 bg-accent-green text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-accent-green/90 transition-all duration-300"
+                                    className="px-6 py-2 bg-accent-green text-on-accent font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-accent-green/90 transition-all duration-300"
                                 >
                                     Paste from Clipboard
                                 </button>
@@ -262,7 +262,7 @@ const Tts: React.FC = () => {
                                     type="button"
                                     onClick={copyText}
                                     disabled={!textSpeech.trim()}
-                                    className="px-6 py-2 bg-accent-green text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-accent-green/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                                    className="px-6 py-2 bg-accent-green text-on-accent font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-accent-green/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                                 >
                                     Copy Cleaned Text
                                 </button>
@@ -309,5 +309,3 @@ const Tts: React.FC = () => {
         </main>
     );
 }
-
-export default Tts;

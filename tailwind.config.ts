@@ -1,5 +1,8 @@
 import type { Config } from "tailwindcss";
 
+// Values live per theme in src/app/globals.css
+const themeColor = (name: string): string => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 export default {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,38 +13,47 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "#8B4513",
-          light: "#C19A6B",
-          dark: "#5C2E0A",
+          DEFAULT: themeColor("primary"),
+          light: themeColor("primary-light"),
+          dark: themeColor("primary-dark"),
         },
         secondary: {
-          DEFAULT: "#2F4F4F",
-          light: "#527F7F",
-          dark: "#1C3030",
+          DEFAULT: themeColor("secondary"),
+          light: themeColor("secondary-light"),
+          dark: themeColor("secondary-dark"),
         },
         accent: {
-          orange: "#FF6F00",
-          blue: "#0288D1",
-          green: "#388E3C",
+          DEFAULT: themeColor("accent-orange"),
+          orange: themeColor("accent-orange"),
+          blue: themeColor("accent-blue"),
+          green: themeColor("accent-green"),
         },
         background: {
-          DEFAULT: "#FFF8DC",
-          paper: "#FFFAF0",
+          DEFAULT: themeColor("background"),
+          paper: themeColor("paper"),
         },
+        paper: themeColor("paper"),
         text: {
-          primary: "#2C1810",
-          secondary: "#5C4033",
+          primary: themeColor("text"),
+          secondary: themeColor("text-muted"),
         },
+        on: {
+          primary: themeColor("on-primary"),
+          secondary: themeColor("on-secondary"),
+          accent: themeColor("on-accent"),
+          status: themeColor("on-status"),
+          footer: themeColor("on-footer"),
+        },
+        footer: themeColor("footer"),
+        danger: themeColor("danger"),
+        success: themeColor("success"),
+        warning: themeColor("warning"),
+        code: themeColor("code"),
+        speak: themeColor("speak"),
       },
       fontFamily: {
-        sans: [
-          "Inter",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"Segoe UI"',
-          "Roboto",
-          "sans-serif",
-        ],
+        sans: ["var(--font-body)"],
+        head: ["var(--font-head)"],
       },
     },
   },

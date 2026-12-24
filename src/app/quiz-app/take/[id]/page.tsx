@@ -34,10 +34,10 @@ export default function TakeQuizPage() {
     return (
       <div className="min-h-screen bg-background py-12 px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-secondary mb-8">Quiz Not Found</h1>
+          <h1 className="neon-title text-4xl font-bold text-secondary mb-8">Quiz Not Found</h1>
           <button
             onClick={() => router.push('/quiz-app')}
-            className="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90"
+            className="px-6 py-3 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90"
           >
             Back to Quizzes
           </button>
@@ -283,14 +283,14 @@ export default function TakeQuizPage() {
                       const isUserAnswer = choice === result.userAnswer;
                       const isCorrect = choice === result.correctAnswer;
 
-                      let bgColor = 'bg-gray-100';
+                      let bgColor = 'bg-text-primary/5';
                       let icon = '';
 
                       if (isCorrect) {
-                        bgColor = 'bg-green-100 border-2 border-green-500';
+                        bgColor = 'bg-success/20 border-2 border-success/40';
                         icon = '✓';
                       } else if (isUserAnswer && !isCorrect) {
-                        bgColor = 'bg-red-100 border-2 border-red-500';
+                        bgColor = 'bg-danger/20 border-2 border-danger/40';
                         icon = '✗';
                       }
 
@@ -327,14 +327,14 @@ export default function TakeQuizPage() {
                           {index + 1}. {result.question}
                         </p>
                         <div className="mb-2">
-                          <p className="text-sm font-medium text-gray-600">Your Answer:</p>
-                          <p className="p-2 bg-gray-100 rounded whitespace-pre-wrap">
+                          <p className="text-sm font-medium text-text-secondary">Your Answer:</p>
+                          <p className="p-2 bg-text-primary/5 rounded whitespace-pre-wrap">
                             {result.userAnswer || '(No answer provided)'}
                           </p>
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-green-700">Correct Answer:</p>
-                          <p className="p-2 bg-green-50 rounded border border-green-200 whitespace-pre-wrap">
+                          <p className="text-sm font-medium text-success">Correct Answer:</p>
+                          <p className="p-2 bg-success/10 rounded border border-success/40 whitespace-pre-wrap">
                             {result.correctAnswer}
                           </p>
                         </div>
@@ -344,8 +344,8 @@ export default function TakeQuizPage() {
                           onClick={() => handleGradeShortAnswer(result.questionId, 2)}
                           className={`px-4 py-2 rounded-lg font-semibold transition-all ${
                             currentGrade === 2
-                              ? 'bg-green-600 text-white shadow-md'
-                              : 'bg-green-100 text-green-700 hover:bg-green-200'
+                              ? 'bg-success text-on-status shadow-md'
+                              : 'bg-success/10 text-success hover:bg-success/20'
                           }`}
                         >
                           Correct
@@ -354,8 +354,8 @@ export default function TakeQuizPage() {
                           onClick={() => handleGradeShortAnswer(result.questionId, 1)}
                           className={`px-4 py-2 rounded-lg font-semibold transition-all ${
                             currentGrade === 1
-                              ? 'bg-yellow-600 text-white shadow-md'
-                              : 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
+                              ? 'bg-warning text-on-status shadow-md'
+                              : 'bg-warning/10 text-warning hover:bg-warning/20'
                           }`}
                         >
                           Partial
@@ -364,8 +364,8 @@ export default function TakeQuizPage() {
                           onClick={() => handleGradeShortAnswer(result.questionId, 0)}
                           className={`px-4 py-2 rounded-lg font-semibold transition-all ${
                             currentGrade === 0
-                              ? 'bg-red-600 text-white shadow-md'
-                              : 'bg-red-100 text-red-700 hover:bg-red-200'
+                              ? 'bg-danger text-on-status shadow-md'
+                              : 'bg-danger/10 text-danger hover:bg-danger/20'
                           }`}
                         >
                           Incorrect
@@ -396,14 +396,14 @@ export default function TakeQuizPage() {
                           {index + 1}. {result.question}
                         </p>
                         <div className="mb-2">
-                          <p className="text-sm font-medium text-gray-600">Your Answer:</p>
-                          <p className="p-2 bg-gray-100 rounded whitespace-pre-wrap">
+                          <p className="text-sm font-medium text-text-secondary">Your Answer:</p>
+                          <p className="p-2 bg-text-primary/5 rounded whitespace-pre-wrap">
                             {result.userAnswer || '(No answer provided)'}
                           </p>
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-green-700">Correct Answer:</p>
-                          <p className="p-2 bg-green-50 rounded border border-green-200 whitespace-pre-wrap">
+                          <p className="text-sm font-medium text-success">Correct Answer:</p>
+                          <p className="p-2 bg-success/10 rounded border border-success/40 whitespace-pre-wrap">
                             {result.correctAnswer}
                           </p>
                         </div>
@@ -420,7 +420,7 @@ export default function TakeQuizPage() {
                               const obtained = Math.min(totalPoints, Math.max(0, parseInt(e.target.value) || 0));
                               handleGradeLongAnswer(result.questionId, obtained, totalPoints);
                             }}
-                            className="w-24 p-2 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none"
+                            className="w-24 p-2 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none bg-background text-text-primary"
                           />
                         </div>
                         <div className="flex flex-col gap-2">
@@ -429,7 +429,7 @@ export default function TakeQuizPage() {
                             type="number"
                             value={totalPoints}
                             disabled
-                            className="w-24 p-2 border-2 border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed"
+                            className="w-24 p-2 border-2 border-text-primary/20 rounded-lg bg-text-primary/5 text-text-primary cursor-not-allowed"
                           />
                         </div>
                       </div>
@@ -443,7 +443,7 @@ export default function TakeQuizPage() {
           <div className="flex gap-4">
             <button
               onClick={() => router.push('/quiz-app')}
-              className="px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90"
+              className="px-6 py-3 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90"
             >
               Back to Quizzes
             </button>
@@ -456,7 +456,7 @@ export default function TakeQuizPage() {
                 setShortAnswerGrades({});
                 setLongAnswerGrades({});
               }}
-              className="px-6 py-3 bg-accent-orange text-white font-semibold rounded-lg hover:bg-accent-orange/90"
+              className="px-6 py-3 bg-accent-orange text-on-accent font-semibold rounded-lg hover:bg-accent-orange/90"
             >
               Retake Quiz
             </button>
@@ -497,7 +497,7 @@ export default function TakeQuizPage() {
                     {q.displayChoices?.map((choice, idx) => (
                       <label
                         key={idx}
-                        className="flex items-center gap-3 p-3 bg-background rounded hover:bg-gray-100 cursor-pointer"
+                        className="flex items-center gap-3 p-3 bg-background rounded hover:bg-text-primary/5 cursor-pointer"
                       >
                         <input
                           type="radio"
@@ -534,7 +534,7 @@ export default function TakeQuizPage() {
                   <textarea
                     value={userAnswers[saq.id] || ''}
                     onChange={(e) => handleAnswerChange(saq.id, e.target.value)}
-                    className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none whitespace-pre-wrap"
+                    className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none whitespace-pre-wrap bg-background text-text-primary"
                     rows={4}
                     placeholder="Enter your answer..."
                   />
@@ -566,7 +566,7 @@ export default function TakeQuizPage() {
                   <textarea
                     value={userAnswers[laq.id] || ''}
                     onChange={(e) => handleAnswerChange(laq.id, e.target.value)}
-                    className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none whitespace-pre-wrap"
+                    className="w-full p-3 border-2 border-primary/20 rounded-lg focus:border-primary focus:outline-none whitespace-pre-wrap bg-background text-text-primary"
                     rows={8}
                     placeholder="Enter your answer..."
                   />
@@ -578,7 +578,7 @@ export default function TakeQuizPage() {
 
         <button
           onClick={handleComplete}
-          className="px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 shadow-md"
+          className="px-8 py-4 bg-primary text-on-primary font-semibold rounded-lg hover:bg-primary/90 shadow-md"
         >
           Complete Quiz
         </button>

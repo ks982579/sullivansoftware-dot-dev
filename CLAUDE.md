@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**sullivansoftware-dot-dev** is a Next.js 15 portfolio website for Kevin Sullivan (Software Engineer), migrated from Astro. The site features a Japanese Retro design theme and includes pages for projects, blog posts, Master's programme notes with LaTeX support, a hierarchical todo list with localStorage persistence, a quiz application for creating and taking quizzes, and a text-to-speech utility tool.
+**sullivansoftware-dot-dev** is a Next.js 15 portfolio website for Kevin Sullivan (Software Engineer), migrated from Astro. The site has two switchable themes, Retro Neon (dark, the default) and Japanese Retro (light), and includes pages for projects, blog posts, Master's programme notes with LaTeX support, a hierarchical todo list with localStorage persistence, a quiz application for creating and taking quizzes, and text-to-speech and file-to-speech tools.
 
 - **Framework:** Next.js 15.5.9 (React 19, TypeScript 5)
 - **Styling:** Tailwind CSS 3.4.1 + Material-UI 6.4.4
@@ -46,10 +46,10 @@ src/
 │   │       ├── TTSSettings.tsx         # Collapsible TTS voice/rate/pitch panel (client)
 │   │       ├── TTSParagraph.tsx        # Hoverable <p> wrapper with TTS start/stop (client)
 │   │       └── TTSList.tsx             # Hoverable <ul>/<ol> wrapper with TTS start/stop (client)
-│   ├── /tts                 # Text-to-speech utility tools
-│   │   ├── page.tsx         # TTS interface with PDF text cleanup
-│   │   └── /filetts
-│   │       └── page.tsx     # File import → text extraction → per-paragraph TTS (PDF via mupdf)
+│   ├── /x-to-speech         # Speech tools
+│   │   ├── page.tsx         # Hub linking to both tools
+│   │   ├── /text/page.tsx   # Paste or type text → TTS, with PDF text cleanup
+│   │   └── /file/page.tsx   # File import (PDF, TXT, MD) → per-block TTS; UI only
 │   ├── /todo                # Todo list feature (Projects/Epics/Stories/Tasks)
 │   │   ├── page.tsx
 │   │   ├── PROJECT.md       # Feature documentation
@@ -73,9 +73,11 @@ src/
 │           └── Timer.tsx             # Pause/resume timer component
 ├── components/              # Reusable components
 │   ├── Footer.tsx           # Site footer with social links
-│   ├── ThemeProvider.tsx    # MUI theme provider wrapper
+│   ├── NavBar.tsx           # Top navigation with the theme switch
+│   ├── ThemeToggle.tsx      # Button that swaps the two themes
+│   ├── ThemeProvider.tsx    # MUI theme provider wrapper; follows the active theme
 │   ├── MdxContent.tsx       # MDX content renderer with KaTeX support
-│   └── TTSSettingsPanel.tsx # Shared TTS settings panel (voice/rate/pitch); used by Notes, pdftts, blogs
+│   └── TTSSettingsPanel.tsx # Shared TTS settings panel (voice/rate/pitch); used by Notes, file to speech, blogs
 ├── lib/                     # Utility functions
 │   ├── blog.ts             # Blog post file-based data layer
 │   ├── notes.ts            # Notes file-based data layer (nested structure)
@@ -86,10 +88,17 @@ src/
 │   ├── quizTemplates.ts    # Server-side reader for quiz template JSON files
 │   ├── ttsStore.ts         # Module-level singleton for shared TTS settings (voiceId, rate, pitch) — all TTS pages
 │   ├── ttsShell.ts         # Module-level lazy singleton: getShell() → shared TTSShell across all pages
+│   ├── documents/          # Document parsing for /x-to-speech/file (PDF via mupdf, plain text)
+│   │   ├── extractFromPdf.ts   # Lazy-loads mupdf; returns text and images in reading order
+│   │   ├── pdfTextBlocks.ts    # MuPDF JSON → paragraph, heading and code blocks
+│   │   ├── placeImages.ts      # Pure function: places images among text blocks, column-aware
+│   │   ├── joinLines.ts        # Joins wrapped lines and hyphenated words
+│   │   ├── extractFromText.ts  # Splits plain text and Markdown at blank lines
+│   │   └── contentBlocks.ts, fileTypes.ts
 │   └── tts/                # TTS service layer
 │       ├── ITTSAdapter.ts          # ITTSAdapter, TTSSpeakOptions, IVoiceProvider interfaces
 │       ├── splitIntoChunks.ts      # Sentence splitter (Intl.Segmenter) + 300-char length guard for Kokoro
-│       ├── formatTextForSpeech.ts  # Markdown/PDF cleanup before speaking (used by /tts)
+│       ├── formatTextForSpeech.ts  # Markdown/PDF cleanup before speaking (used by /x-to-speech/text)
 │       ├── *.test.ts               # Vitest unit tests for the two modules above
 │       ├── __fixtures__/           # Test input texts (e.g. the unmatched-apostrophe regression)
 │       ├── TTSShell.ts             # Public API — delegates to active adapter, selectVoice() switches provider
@@ -100,9 +109,11 @@ src/
 │       └── voices/
 │           ├── ITTSVoice.ts        # Shared voice type (id, name, provider, lang)
 │           └── VoiceRegistry.ts    # Aggregates voices from registered IVoiceProvider instances
-├── theme/                   # Design system
-│   ├── theme.ts            # MUI theme definition (Japanese Retro)
-│   └── README.md           # Theme documentation
+├── theme/                   # Design system (see theme/README.md)
+│   ├── themeName.ts        # Theme names, storage key, pre-paint init script
+│   ├── useThemeName.ts     # useThemeName() hook and setThemeName()
+│   ├── theme.ts            # MUI theme per site theme
+│   └── README.md           # Theme documentation and token class table
 └── content/
     ├── /posts              # Markdown blog posts (frontmatter format)
     ├── /notes              # Markdown notes (nested: [topic]/[subtopic]/*.md)
@@ -185,7 +196,7 @@ src/
 - TTS implementation files:
   - `src/lib/ttsStore.ts` — module-level singleton (`voiceId`, `rate`, `pitch`); avoids React Context issues across the RSC/client boundary
   - `src/lib/ttsShell.ts` — module-level lazy singleton (`getShell()`) returning the shared `TTSShell`; all block components call this instead of touching browser APIs directly
-  - `src/components/TTSSettingsPanel.tsx` — canonical shared settings panel; loads voices from the registry (browser + Kokoro), calls `shell.selectVoice()` + writes to store; also used by filetts and blog pages
+  - `src/components/TTSSettingsPanel.tsx` — canonical shared settings panel; loads voices from the registry (browser + Kokoro), calls `shell.selectVoice()` + writes to store; also used by the file-to-speech and blog pages
   - `src/app/notes/components/TTSSettings.tsx` — one-line re-export of `TTSSettingsPanel` for backward compatibility
   - `src/app/notes/components/TTSParagraph.tsx` — wraps MDX `<p>` elements; calls `getShell()` + `shell.speak()/stop()` on click
   - `src/app/notes/components/TTSList.tsx` — wraps MDX `<ul>` and `<ol>` elements (exports `TTSOl`, `TTSUl`); same shell integration as TTSParagraph
@@ -193,7 +204,7 @@ src/
 
 **Text-to-Speech Tools (Browser-based):**
 
-`/tts` — Manual TTS (`src/app/tts/page.tsx`):
+`/x-to-speech/text` — Manual TTS (`src/app/x-to-speech/text/page.tsx`):
 - Uses its own local `TTSShell` ref (from `TTSFactory.create()`) rather than the shared singleton, since this page manages its own full playback controls (pause/resume)
 - Provider-agnostic; the page calls only `TTSShell` — never a browser or Kokoro API directly
 - Voice dropdown lists both browser and Kokoro AI voices; selecting a voice activates the matching adapter via `shell.selectVoice(voice)`
@@ -201,7 +212,6 @@ src/
 - Two text processing modes:
   - **Copy Cleaned Text** (`cleanPdfText`): Same PDF cleanup as speech (rejoins hyphenated words, joins wrapped lines, keeps paragraph breaks) but keeps Markdown and citations
   - **Speech Processing** (`formatTextForSpeech` in `src/lib/tts/formatTextForSpeech.ts`): Strips Markdown and square bracket references, rejoins PDF line-break hyphens via `rejoinBrokenWords()` ("educa- tion" → "education"; skips "pre- and post-", capitals and digits), joins PDF line wraps, keeps blank-line paragraph breaks as sentence boundaries, and leaves snake_case underscores intact
-- Styled with Japanese Retro theme
 
 **TTS Service Layer (`src/lib/tts/`):**
 - `TTSFactory.create()` — static async factory; constructs `BrowserAdapter`, `KokoroAdapter`, `VoiceRegistry` (both registered), returns a `TTSShell`
@@ -215,26 +225,18 @@ src/
   - `stop()` sets `_stopped = true` (breaks the produce loop) and pauses any current `HTMLAudioElement`
   - Voice list is a hardcoded static array — no model load required just to populate the dropdown
 - `VoiceRegistry` — aggregates voices from registered `IVoiceProvider` instances; adding a third TTS provider is a one-line `registry.register()` call
-- `ttsStore.ts` stores `voiceId: string | null`, `rate`, `pitch` — shared by all block components (Notes paragraphs/lists, filetts blocks, blog paragraphs/lists); it does not import the service layer
+- `ttsStore.ts` stores `voiceId: string | null`, `rate`, `pitch` — shared by all block components (Notes paragraphs/lists, file-to-speech blocks, blog paragraphs/lists); it does not import the service layer
 - `ttsShell.ts` provides a single shared `TTSShell` via `getShell()` — block components call `shell.stop()` before `shell.speak()` so only one block can speak at a time; stopping a block triggers its `onError` callback to reset the "speaking…" badge
 - **Blog pages** now include `<TTSSettingsPanel />` and pass `{ p: TTSParagraph, ul: TTSUl, ol: TTSOl }` to `<MdxContent>`, giving blog post readers the same hover-to-speak experience as Notes pages
 
-`/tts/filetts` — Document TTS (`src/app/tts/filetts/page.tsx`):
-- Generic file-type architecture: `SUPPORTED_FILE_TYPES` constant at top of file — add new parsers by extending it
-- Currently supports: **PDF** (via `mupdf` WASM)
-- Imports a file entirely client-side (no server involvement) via drag-and-drop or file picker
-- Uses **`mupdf`** (MuPDF.js v1.27, AGPL-3.0) for structured PDF extraction
-  - WASM (~15 MB) is lazy-loaded only when a file is dropped — no cost on page load
-  - `mupdf.js` uses a top-level `await` so `await import('mupdf')` fully initialises the WASM automatically
-  - `next.config.ts` sets `experiments.asyncWebAssembly: true` and uses `NormalModuleReplacementPlugin` to strip `node:` prefixes + `resolve.fallback` to map Node.js built-ins to empty in browser builds (mupdf has conditional Node.js code paths that webpack analyses statically)
-- Text extracted via `StructuredText.walk()` walker with a **median-spacing paragraph heuristic**:
-  - `beginTextBlock` / `endTextBlock` = MuPDF's block boundaries (often an entire column of body text)
-  - `beginLine(bbox)` captures each line's y-coordinates (`bbox[1]`, `bbox[3]`)
-  - `onChar` per-character: `font.isMono()` → code detection (threshold: > 80% mono chars); `size` → heading detection (≥ 14 pt); h1/h2/h3 at 24/18/14 pt
-  - `endTextBlock` computes midpoint-to-midpoint spacings between consecutive lines, finds the **median** spacing, and splits at any gap ≥ 1.5× median — this is the paragraph boundary heuristic (adaptive to single-, 1.5×-, and double-spaced documents)
-  - `onImageBlock` → `image.toPixmap().asPNG()` → base64 `data:image/png` rendered inline
-- Content block types: `paragraph` (TTS hover), `heading` (bold/sized, TTS hover), `code` (monospace dark bg, TTS hover), `image` (inline `<img>`, no TTS)
-- TTS settings panel uses shared `<TTSSettingsPanel />` component; `TtsTextBlock` calls `getShell()` for playback — fully integrated with the TTS service layer
+`/x-to-speech/file` — Document TTS (`src/app/x-to-speech/file/page.tsx`, parsing in `src/lib/documents/`):
+- Supports **PDF**, **plain text** and **Markdown** by drag-and-drop, file picker or paste, entirely client-side
+- `extractFromPdf()` uses **`mupdf`** (MuPDF.js v1.27, AGPL-3.0), lazy-loaded so the ~15 MB WASM only downloads when a PDF is opened
+  - `next.config.ts` sets `experiments.asyncWebAssembly: true`, strips `node:` prefixes and stubs `fs` and `module` for browser builds
+- Text comes from `StructuredText.asJSON()` with the `paragraph-break` option; blocks are classed as code (> 80% mono lines), heading (tag, ≥ 14 pt, or short and bold) or paragraph
+- Images come from `StructuredText.walk()`, as the JSON has no pixel data. `placeImages()` puts each one before the first text block in its column that starts at or below it. Text keeps MuPDF's order: sorting everything by y would interleave two-column pages
+- Reading aids: Bold Focus Reading and adjustable font size
+- Playback uses the shared `<TTSSettingsPanel />` and `getShell()`
 
 **Quiz Application (localStorage-based):**
 - Located at `/quiz-app` route with create, edit, and take sub-routes
@@ -264,20 +266,15 @@ src/
   - **Templates**: Pre-built quizzes loaded from `src/content/quiz-templates/*.json`; buttons appear automatically based on each file's `title` field; loaded at build time via server component
 - Styled with Japanese Retro theme (Burnt Orange accent for secondary buttons, Dark Slate for long answer buttons)
 
-### Design System: Japanese Retro Theme
+### Design System: Two Themes
 
-The site uses a cohesive color palette inspired by 1980s Sony consumer electronics and vintage Tokyo aesthetics.
+`data-theme` on `<html>` is `retro-neon` (dark, default) or `japanese-retro` (light). The choice is saved in localStorage under `theme` and applied by an inline script before first paint.
 
-**Core Colors (defined in theme.ts and tailwind.config.ts):**
-- **Primary:** Saddle Brown `#8B4513` - buttons, borders, main accents
-- **Secondary:** Dark Slate Gray `#2F4F4F` - headers, secondary elements
-- **Accent:** Burnt Orange `#FF6F00`, Retro Blue `#0288D1`, Forest Green `#388E3C`
-- **Background:** Cornsilk `#FFF8DC` (main), Floral White `#FFFAF0` (paper)
-- **Text:** Very Dark Brown `#2C1810` (primary), Medium Brown `#5C4033` (secondary)
+Colour values live in `src/app/globals.css` as CSS variables, and `tailwind.config.ts` maps token classes to them. **Never hardcode a colour**: use the token classes listed in `src/theme/README.md`, such as `text-on-primary` on a `bg-primary` button.
 
 **Design Patterns:**
 - Cards: `p-6 bg-paper rounded-lg border-2 border-primary/20 hover:border-primary/50`
-- Buttons: `px-8 py-4 bg-primary text-white font-semibold rounded-lg shadow-md hover:shadow-xl`
+- Buttons: `px-8 py-4 bg-primary text-on-primary font-semibold rounded-lg shadow-md hover:shadow-xl`
 - Subtle corner accent borders (2-4px borders in corners for retro flair)
 - Grid background pattern at 50px spacing (opacity 0.08)
 - Smooth transitions: `transition-all duration-300`
@@ -381,6 +378,7 @@ interface QuizTemplateData {
 - `active_workspace` - Current workspace ID
 - `todos_workspace_[id]` - Todo array for specific workspace (e.g., `todos_workspace_default` for Personal workspace)
 - `quizzes` - JSON array of all quizzes
+- `theme` - `retro-neon` or `japanese-retro`
 
 ## Common Development Tasks
 
@@ -388,19 +386,19 @@ interface QuizTemplateData {
 
 1. Create `src/app/[route]/page.tsx`
 2. Use `"use client"` directive if page needs interactivity
-3. Import and apply the Japanese Retro styling patterns
-4. The Footer is automatically included via the root layout
+3. Style with theme token classes (see `src/theme/README.md`) and check both themes
+4. The NavBar and Footer are automatically included via the root layout
 
 ### Styling Components
 
-Use Tailwind with the theme colors defined in `tailwind.config.ts`:
+Use Tailwind with the theme token classes defined in `tailwind.config.ts`:
 ```tsx
 <div className="p-6 bg-paper rounded-lg border-2 border-primary/20 hover:border-primary/50 transition-all duration-300">
   {/* Content */}
 </div>
 ```
 
-For MUI components, use `theme.ts` overrides. For CSS animations, add keyframes to `globals.css`.
+For MUI components, use `theme.ts` overrides (one palette per theme). For CSS animations, add keyframes to `globals.css`.
 
 ### Adding Blog Posts
 
@@ -559,8 +557,8 @@ The quiz feature is self-contained in `src/app/quiz-app/`:
 
 **Important Implementation Details:**
 - Timer component uses separate useEffect cycles to avoid React state update errors during render
-- All buttons use specific accent colors (`bg-accent-orange` for secondary, `bg-secondary` for long answer) for proper contrast with white text
-- Quiz Options modal uses `bg-white` with dark overlay (`bg-black/50`) for visibility
+- All buttons use specific accent colors (`bg-accent-orange` for secondary, `bg-secondary` for long answer) with the matching `text-on-*` class
+- Quiz Options modal uses `bg-paper` with dark overlay (`bg-black/50`) for visibility
 - Questions are grouped by type and maintain separate order indices within their type
 - Short answer grading uses state management (`shortAnswerGrades`) to track points per question; scoring updates dynamically
 - Long answer grading uses state management (`longAnswerGrades`) with `{ obtained: number; total: number }` structure to track custom points per question; scoring updates dynamically
@@ -646,6 +644,7 @@ Target modern browsers (Chrome, Firefox, Safari, Edge) that support:
 
 ## Recent Updates
 
+- **Retro Neon theme, nav bar and x-to-speech (December 2026):** Added Retro Neon as the default theme alongside Japanese Retro, with a switch in a new top nav bar. All colours moved to CSS variables, which also fixed `bg-paper` and bare `accent` classes that had never resolved. `/tts` moved to `/x-to-speech/text`; `/tts/filetts` and `/tts/filettsv2` merged into `/x-to-speech/file`, with no redirects. PDF images now appear in reading order instead of at the top of each page. Older entries below use the old routes.
 - **Kokoro truncation fix + Vitest (November 2026):** Long texts read with a Kokoro voice could stop before the end. Cause: kokoro-js's `TextSplitterStream` treats a trailing possessive apostrophe ("authors' ") as an open quote and stops splitting, and Kokoro's tokenizer silently truncates any chunk over ~510 phoneme tokens. `KokoroAdapter` now chunks text itself via `src/lib/tts/splitIntoChunks.ts` (Intl.Segmenter + 300-char length guard) and calls `generate()` per chunk. `_fmtTextForSpeech` moved out of `/tts/page.tsx` to `src/lib/tts/formatTextForSpeech.ts`; it now keeps paragraph breaks, keeps snake_case underscores, and no longer lets list-marker removal swallow the preceding blank line. Added Vitest 5.1.0 (`npm test`, config in `vitest.config.mts`) with unit tests for both modules, including the failing text as a regression fixture. Follow-up: `rejoinBrokenWords()` now handles "word- break" hyphens with a space (common when copying from PDFs), not just `-\n`.
 - **filetts paragraph detection — median spacing heuristic (April 2026):** Fixed paragraph detection in `/tts/filetts`. MuPDF groups entire text columns into a single text block, so the old one-block-per-MuPDF-block logic produced one giant paragraph for all body text. The fix: `beginLine(bbox)` captures each line's y-coordinates; `endTextBlock` computes midpoint-to-midpoint spacings between consecutive lines, finds the **median** spacing, and treats any gap ≥ 1.5× median as a paragraph boundary. This approach is adaptive — it works correctly for single-, 1.5×-, and double-spaced documents without any hard-coded point thresholds. The page was also renamed from `pdftts` to `filetts` to reflect its generic file-type architecture.
 - **TTS integration — Notes, filetts, blogs (April 2026):** Extended the TTS service layer to all reading pages. A new `src/lib/ttsShell.ts` module-level singleton (`getShell()`) provides a single shared `TTSShell` across Notes, pdftts, and blog pages — clicking Start on any block stops whatever is currently playing. The duplicate `SettingsPanel` in pdftts was removed; the Notes `TTSSettings.tsx` component was replaced by a canonical `src/components/TTSSettingsPanel.tsx` that loads both browser and Kokoro voices from the registry and disables the pitch control for AI voices. `ttsStore.ts` was updated to store `voiceId: string | null` instead of the browser-specific `SpeechSynthesisVoice`. Blog post pages now render with `TTSSettingsPanel` and hover-to-speak on all paragraphs and lists, matching the Notes experience. `KokoroAdapter` was also fixed: `_stopped` flag is now reset at the start of each `speak()` call, and `stop()` notifies the interrupted caller via `onError` so UI badges reset correctly.
@@ -683,5 +682,5 @@ The Directory Structure and Recent Updates sections are especially important to 
 - **Todo Feature:** Architecture supports IndexedDB migration path if localStorage limit is reached
 - **Drag-and-Drop:** Uses native HTML5 API; consider react-beautiful-dnd for advanced features if needed
 - **Performance:** Currently no image optimization; consider next/image for future image-heavy content
-- **Testing:** Vitest is configured (`npm test`), currently covering the TTS text pipeline only (`src/lib/tts/*.test.ts`); extend to other `src/lib` modules as they change. Tests are not yet part of the Netlify build command
+- **Testing:** Vitest is configured (`npm test`), currently covering the TTS text pipeline (`src/lib/tts`), document parsing (`src/lib/documents`) and theme logic (`src/theme`); extend to other `src/lib` modules as they change. Tests are not yet part of the Netlify build command
 - **Mobile Responsiveness:** Todo and Quiz pages could benefit from mobile-first design improvements for smaller screens
