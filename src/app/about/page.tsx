@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { educationData } from "@/lib/education";
+import { countCourses, educationData } from "@/lib/education";
 
 const AboutPage = (): React.JSX.Element => {
     const [isVisible, setIsVisible] = useState(false);
@@ -186,7 +186,7 @@ const AboutPage = (): React.JSX.Element => {
                                         {edu.university}
                                     </p>
                                     <p className="text-text-secondary leading-relaxed">
-                                        {edu.courses.length} course{edu.courses.length !== 1 ? "s" : ""} •{" "}
+                                        {countCourses(edu)} course{countCourses(edu) !== 1 ? "s" : ""} •{" "}
                                         <span className="group-hover:text-primary transition-colors duration-300">
                                             Click to explore →
                                         </span>

@@ -36,6 +36,10 @@ src/
 │   ├── layout.tsx           # Root layout with MUI ThemeProvider
 │   ├── globals.css          # Global styles and animations
 │   ├── /about               # About page with timeline
+│   │   ├── /[slug]          # Markdown pages from src/content/about
+│   │   └── /edu             # Degree pages from src/lib/education.ts
+│   │       ├── /[slug]/page.tsx
+│   │       └── /components  # CourseCard, ThesisCard
 │   ├── /projects            # Projects listing, from src/lib/projects.ts
 │   │   ├── page.tsx
 │   │   └── /components/ProjectCard.tsx
@@ -76,6 +80,7 @@ src/
 ├── components/              # Reusable components
 │   ├── Footer.tsx           # Site footer with social links
 │   ├── NavBar.tsx           # Top navigation with the theme switch
+│   ├── ExternalLink.tsx     # New-tab link used by project and course cards
 │   ├── ThemeToggle.tsx      # Button that swaps the two themes
 │   ├── ThemeProvider.tsx    # MUI theme provider wrapper; follows the active theme
 │   ├── MdxContent.tsx       # MDX content renderer with KaTeX support
@@ -88,6 +93,7 @@ src/
 │   ├── useQuizzes.ts       # Custom React hook for quiz CRUD operations
 │   ├── quizTypes.ts        # TypeScript interfaces for Quiz, Questions, Answers, Templates
 │   ├── quizTemplates.ts    # Server-side reader for quiz template JSON files
+│   ├── education.ts        # Typed degrees, thesis and course groups shown on /about/edu
 │   ├── projects.ts         # Typed list of projects shown on /projects
 │   ├── imageLoader.ts      # next/image loader: Netlify Image CDN in production, original file in development
 │   ├── ttsStore.ts         # Module-level singleton for shared TTS settings (voiceId, rate, pitch) — all TTS pages
@@ -408,6 +414,10 @@ For MUI components, use `theme.ts` overrides (one palette per theme). For CSS an
 
 Add an entry to `projects` in `src/lib/projects.ts`. Cards appear in that order. `status` is `Working`, `In progress` or `Experiment`; `extraLink` is optional.
 
+### Updating Education
+
+Edit `src/lib/education.ts`. Courses sit in `courseGroups`; `projectSlug` links a course to an entry in `projects.ts`, and `thesis` is optional. Never publish grades, student numbers, or tutor and supervisor names.
+
 ### Adding Blog Posts
 
 1. Create markdown file in `src/content/posts/[slug].md`
@@ -659,6 +669,7 @@ Target modern browsers (Chrome, Firefox, Safari, Edge) that support:
 
 ## Recent Updates
 
+- **Education page (December 2026):** `/about/edu/msc-cs` now has real descriptions for all 18 courses, grouped by theme, plus a thesis section. Degree pages are server-rendered, which removed a flash of "Education not found". The Rust Quiz App was added to `/projects`.
 - **Projects page (December 2026):** `/projects` now shows a card per project with a status, tech list and GitHub link, replacing the placeholder. Data lives in `src/lib/projects.ts`; the page makes no GitHub API calls.
 - **Image loader and phone layout (December 2026):** `next/image` now resizes through Netlify Image CDN, as the built-in optimizer failed on Git LFS images (see Images under Netlify Deployment). About, Todo and education pages no longer overflow on phones. Text files with Windows line endings now split into paragraphs in `/x-to-speech/file`.
 - **Retro Neon theme, nav bar and x-to-speech (December 2026):** Added Retro Neon as the default theme alongside Japanese Retro, with a switch in a new top nav bar. All colours moved to CSS variables, which also fixed `bg-paper` and bare `accent` classes that had never resolved. `/tts` moved to `/x-to-speech/text`; `/tts/filetts` and `/tts/filettsv2` merged into `/x-to-speech/file`, with no redirects. PDF images now appear in reading order instead of at the top of each page. Older entries below use the old routes.

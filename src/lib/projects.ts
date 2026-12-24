@@ -71,6 +71,15 @@ export const projects: Project[] = [
     repoUrl: `${GITHUB_PROFILE_URL}/iu-autonomous-fact-checker`,
   },
   {
+    slug: "rust-quiz-app",
+    name: "Rust Quiz App",
+    description:
+      "A full-stack quiz app for making and practising your own quizzes, built entirely in Rust. I made it for my Master's degree as a way to learn the language.",
+    status: "Working",
+    tech: ["Rust", "Actix Web", "Leptos", "SurrealDB", "Docker"],
+    repoUrl: `${GITHUB_PROFILE_URL}/rust-quiz-web-app`,
+  },
+  {
     slug: "stand-up-extensions",
     name: "Stand-Up Extensions",
     description:
@@ -89,3 +98,7 @@ export const projects: Project[] = [
     repoUrl: `${GITHUB_PROFILE_URL}/sullivansoftware-dot-dev`,
   },
 ];
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}

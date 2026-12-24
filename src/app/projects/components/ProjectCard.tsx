@@ -1,3 +1,4 @@
+import { ExternalLink } from "@/components/ExternalLink";
 import type { Project, ProjectStatus } from "@/lib/projects";
 
 const STATUS_CLASSES: Record<ProjectStatus, string> = {
@@ -5,24 +6,6 @@ const STATUS_CLASSES: Record<ProjectStatus, string> = {
   "In progress": "bg-accent-blue/10 text-text-primary border-accent-blue/60",
   Experiment: "bg-text-primary/10 text-text-primary border-text-primary/30",
 };
-
-interface ExternalLinkProps {
-  href: string;
-  label: string;
-  projectName: string;
-}
-
-const ExternalLink = ({ href, label, projectName }: ExternalLinkProps): React.JSX.Element => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={`${projectName} on ${label} (opens in a new tab)`}
-    className="text-primary font-semibold hover:underline"
-  >
-    {label} ↗
-  </a>
-);
 
 export const ProjectCard = ({ project }: { project: Project }): React.JSX.Element => (
   <article className="flex flex-col p-6 bg-paper rounded-lg border-2 border-primary/20 hover:border-primary/50 shadow-sm hover:shadow-md transition-all duration-300">
