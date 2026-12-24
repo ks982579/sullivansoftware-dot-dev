@@ -36,7 +36,9 @@ src/
 │   ├── layout.tsx           # Root layout with MUI ThemeProvider
 │   ├── globals.css          # Global styles and animations
 │   ├── /about               # About page with timeline
-│   ├── /projects            # Projects listing
+│   ├── /projects            # Projects listing, from src/lib/projects.ts
+│   │   ├── page.tsx
+│   │   └── /components/ProjectCard.tsx
 │   ├── /blogs               # Blog index and dynamic [slug] routes
 │   ├── /notes               # Master's programme notes with LaTeX support
 │   │   ├── page.tsx         # Notes index with expandable topic cards
@@ -86,6 +88,7 @@ src/
 │   ├── useQuizzes.ts       # Custom React hook for quiz CRUD operations
 │   ├── quizTypes.ts        # TypeScript interfaces for Quiz, Questions, Answers, Templates
 │   ├── quizTemplates.ts    # Server-side reader for quiz template JSON files
+│   ├── projects.ts         # Typed list of projects shown on /projects
 │   ├── imageLoader.ts      # next/image loader: Netlify Image CDN in production, original file in development
 │   ├── ttsStore.ts         # Module-level singleton for shared TTS settings (voiceId, rate, pitch) — all TTS pages
 │   ├── ttsShell.ts         # Module-level lazy singleton: getShell() → shared TTSShell across all pages
@@ -401,6 +404,10 @@ Use Tailwind with the theme token classes defined in `tailwind.config.ts`:
 
 For MUI components, use `theme.ts` overrides (one palette per theme). For CSS animations, add keyframes to `globals.css`.
 
+### Adding Projects
+
+Add an entry to `projects` in `src/lib/projects.ts`. Cards appear in that order. `status` is `Working`, `In progress` or `Experiment`; `extraLink` is optional.
+
 ### Adding Blog Posts
 
 1. Create markdown file in `src/content/posts/[slug].md`
@@ -652,6 +659,7 @@ Target modern browsers (Chrome, Firefox, Safari, Edge) that support:
 
 ## Recent Updates
 
+- **Projects page (December 2026):** `/projects` now shows a card per project with a status, tech list and GitHub link, replacing the placeholder. Data lives in `src/lib/projects.ts`; the page makes no GitHub API calls.
 - **Image loader and phone layout (December 2026):** `next/image` now resizes through Netlify Image CDN, as the built-in optimizer failed on Git LFS images (see Images under Netlify Deployment). About, Todo and education pages no longer overflow on phones. Text files with Windows line endings now split into paragraphs in `/x-to-speech/file`.
 - **Retro Neon theme, nav bar and x-to-speech (December 2026):** Added Retro Neon as the default theme alongside Japanese Retro, with a switch in a new top nav bar. All colours moved to CSS variables, which also fixed `bg-paper` and bare `accent` classes that had never resolved. `/tts` moved to `/x-to-speech/text`; `/tts/filetts` and `/tts/filettsv2` merged into `/x-to-speech/file`, with no redirects. PDF images now appear in reading order instead of at the top of each page. Older entries below use the old routes.
 - **Kokoro truncation fix + Vitest (November 2026):** Long texts read with a Kokoro voice could stop before the end. Cause: kokoro-js's `TextSplitterStream` treats a trailing possessive apostrophe ("authors' ") as an open quote and stops splitting, and Kokoro's tokenizer silently truncates any chunk over ~510 phoneme tokens. `KokoroAdapter` now chunks text itself via `src/lib/tts/splitIntoChunks.ts` (Intl.Segmenter + 300-char length guard) and calls `generate()` per chunk. `_fmtTextForSpeech` moved out of `/tts/page.tsx` to `src/lib/tts/formatTextForSpeech.ts`; it now keeps paragraph breaks, keeps snake_case underscores, and no longer lets list-marker removal swallow the preceding blank line. Added Vitest 5.1.0 (`npm test`, config in `vitest.config.mts`) with unit tests for both modules, including the failing text as a regression fixture. Follow-up: `rejoinBrokenWords()` now handles "word- break" hyphens with a space (common when copying from PDFs), not just `-\n`.
