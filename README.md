@@ -41,6 +41,47 @@ You can start editing the page by modifying `src/app/page.tsx`. The page auto-up
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Images and Git LFS
+
+Files under `public/images/` are stored with [Git LFS](https://git-lfs.com) on GitHub. Git itself only keeps a small pointer file for each one. No `.lfsconfig` is needed.
+
+Set up each machine once, **before adding any images** (Debian/Ubuntu shown):
+
+```bash
+sudo apt install git-lfs
+git lfs install
+git lfs pull
+```
+
+After that, use `git add`, `git commit` and `git push` as normal. To list the files LFS is storing, run `git lfs ls-files`.
+
+> **Never run `git lfs migrate`.** It rewrites Git history and can wreck branches.
+
+If images look broken locally, they are probably still pointer files: run `git lfs pull`.
+
+### Asked for your SSH passphrase several times per push?
+
+LFS opens its own SSH connections as well as Git's, and each one asks if no SSH agent is remembering your key. For a single terminal session:
+
+```bash
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/github   # path to your GitHub key
+```
+
+For a permanent fix when working over SSH, add this to `~/.bashrc`. With `AddKeysToAgent yes` set for GitHub in `~/.ssh/config`, you are asked once every 8 hours:
+
+```bash
+# SSH logins don't get the desktop's key agent, so share one between all terminals
+if [ -z "$SSH_AUTH_SOCK" ]; then
+    export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+    ssh-add -l >/dev/null 2>&1
+    if [ $? -eq 2 ]; then
+        rm -f "$SSH_AUTH_SOCK"
+        ssh-agent -a "$SSH_AUTH_SOCK" -t 8h >/dev/null
+    fi
+fi
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

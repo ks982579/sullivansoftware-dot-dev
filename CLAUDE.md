@@ -598,7 +598,7 @@ To deploy locally: `npm run build` then push to git or use Netlify CLI.
 ### Images
 
 - Files under `public/images/` are tracked with **Git LFS** (`.gitattributes`) and stored on GitHub. No `.lfsconfig` is needed: LFS uses the GitHub remote by default.
-- One-time setup per machine: install `git-lfs`, then run `git lfs install` and `git lfs pull`. Without it, images are ~130-byte pointer files and look broken locally. **Never run `git lfs migrate`**: it rewrites history.
+- One-time setup per machine: install `git-lfs`, then run `git lfs install` and `git lfs pull`. Without it, images are ~130-byte pointer files and look broken locally. **Never run `git lfs migrate`**: it rewrites history. `README.md` has the full steps, and a fix for repeated SSH passphrase prompts on push.
 - The 7 original images are still served by **Netlify Large Media**, deprecated since September 2023. New images go to GitHub LFS only; check the first one on a Netlify preview, as this is untested.
 - `next/image` uses `src/lib/imageLoader.ts`, which resizes through Netlify Image CDN (`/.netlify/images`). The built-in optimizer returned "not a valid image" because it read the LFS pointer. Image CDN does not run under `npm run dev` or a local `npm start`.
 
