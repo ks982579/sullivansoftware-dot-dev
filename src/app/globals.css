@@ -136,6 +136,11 @@ html body {
     font-size: 1.3rem;
     line-height: 1.4;
   }
+
+  [data-theme="retro-neon"] .prose h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
 }
 
 [data-theme="retro-neon"] h1.neon-title {

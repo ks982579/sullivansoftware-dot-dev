@@ -36,7 +36,7 @@ src/
 │   ├── layout.tsx           # Root layout with MUI ThemeProvider
 │   ├── globals.css          # Global styles and animations
 │   ├── /about               # About page with timeline
-│   │   ├── /[slug]          # Markdown pages from src/content/about
+│   │   ├── /[...slug]       # Markdown pages from src/content/about, nested folders included
 │   │   └── /edu             # Degree pages from src/lib/education.ts
 │   │       ├── /[slug]/page.tsx
 │   │       └── /components  # CourseCard, ThesisCard
@@ -81,6 +81,7 @@ src/
 │   ├── Footer.tsx           # Site footer with social links
 │   ├── NavBar.tsx           # Top navigation with the theme switch
 │   ├── ExternalLink.tsx     # New-tab link used by project and course cards
+│   ├── ReferenceList.tsx    # APA 7 reference list shown under about pages
 │   ├── ThemeToggle.tsx      # Button that swaps the two themes
 │   ├── ThemeProvider.tsx    # MUI theme provider wrapper; follows the active theme
 │   ├── MdxContent.tsx       # MDX content renderer with KaTeX support
@@ -93,6 +94,8 @@ src/
 │   ├── useQuizzes.ts       # Custom React hook for quiz CRUD operations
 │   ├── quizTypes.ts        # TypeScript interfaces for Quiz, Questions, Answers, Templates
 │   ├── quizTemplates.ts    # Server-side reader for quiz template JSON files
+│   ├── about.ts            # About pages file-based data layer (nested)
+│   ├── references.ts       # Typed sources and APA 7 formatting, used by the neurodivergence pages
 │   ├── education.ts        # Typed degrees, thesis and course groups shown on /about/edu
 │   ├── projects.ts         # Typed list of projects shown on /projects
 │   ├── imageLoader.ts      # next/image loader: Netlify Image CDN in production, original file in development
@@ -125,6 +128,7 @@ src/
 │   ├── theme.ts            # MUI theme per site theme
 │   └── README.md           # Theme documentation and token class table
 └── content/
+    ├── /about              # neurodivergence.md and /neurodivergence (autism, adhd, what-helps-me, research-and-resources)
     ├── /posts              # Markdown blog posts (frontmatter format)
     ├── /notes              # Markdown notes (nested: [topic]/[subtopic]/*.md)
     │   ├── /algorithms
@@ -418,6 +422,32 @@ Add an entry to `projects` in `src/lib/projects.ts`. Cards appear in that order.
 
 Edit `src/lib/education.ts`. Courses sit in `courseGroups`; `projectSlug` links a course to an entry in `projects.ts`, and `thesis` is optional. Never publish grades, student numbers, or tutor and supervisor names.
 
+### Neurodivergence Pages
+
+Markdown in `src/content/about/neurodivergence.md` and the `neurodivergence/` folder beside it. A nested file becomes a nested route, so a new topic such as dyslexia is one new file plus a link from the main page. Frontmatter: `references` (ids from `src/lib/references.ts`) prints the APA list at the bottom, and `reviewed` shows as "Last reviewed". Run `/research-update` to look for new papers.
+
+The pages say Kevin is neurodivergent. Never name their diagnoses, and never address their employer.
+
+### Writing About Research
+
+Applies to any page that brings in information from a source. The opening words must show what kind of statement it is, so it never reads as opinion:
+
+| Opening | Use for |
+|---|---|
+| As measured by Hull et al. (2017), ... | a number or result |
+| As reported by ... | what people said, or what a study did |
+| As claimed by ... | the authors' conclusion |
+| As stated by ... | official information, such as a health body's definition |
+| A claim supported by several sources is that ... | the strongest wording; every source must make the claim itself |
+| The limit of this claim is that ... | small samples, self-report, a narrow group |
+| From this result we can reason that ... | our own reasoning, not the source's |
+| In my experience, ... | Kevin's experience, never mixed with research in one sentence |
+
+- Do not write "As proven by": one study rarely proves a claim.
+- Take claims from the paper or its abstract, never from memory.
+- APA 7 references with DOI links. `references.test.ts` fails if citations and the list do not match.
+- Write simply: short sentences, everyday words, no em dashes.
+
 ### Adding Blog Posts
 
 1. Create markdown file in `src/content/posts/[slug].md`
@@ -669,6 +699,7 @@ Target modern browsers (Chrome, Firefox, Safari, Edge) that support:
 
 ## Recent Updates
 
+- **Neurodivergence pages (December 2026):** One general page became five, with sourced claims, APA 7 references, speech buttons and a "Last reviewed" date. `/about/[slug]` became `/about/[...slug]` to allow nested pages. Added the `/research-update` skill in `.claude/skills/`.
 - **Education page (December 2026):** `/about/edu/msc-cs` now has real descriptions for all 18 courses, grouped by theme, plus a thesis section. Degree pages are server-rendered, which removed a flash of "Education not found". The Rust Quiz App was added to `/projects`.
 - **Projects page (December 2026):** `/projects` now shows a card per project with a status, tech list and GitHub link, replacing the placeholder. Data lives in `src/lib/projects.ts`; the page makes no GitHub API calls.
 - **Image loader and phone layout (December 2026):** `next/image` now resizes through Netlify Image CDN, as the built-in optimizer failed on Git LFS images (see Images under Netlify Deployment). About, Todo and education pages no longer overflow on phones. Text files with Windows line endings now split into paragraphs in `/x-to-speech/file`.

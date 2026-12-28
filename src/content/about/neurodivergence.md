@@ -1,73 +1,65 @@
 ---
 title: "Neurodivergence"
-description: "Understanding neurodiversity and my journey"
-date: "2026-01-19"
+description: "What neurodiversity means, autism and ADHD, and how to make room for different minds"
+date: "2026-12-28"
+reviewed: "2026-12-28"
 author: "Kevin Sullivan"
 icon: "🧠"
-tags: ["personal", "neurodiversity"]
+tags: ["neurodiversity", "autism", "adhd"]
+references: ["acasUnderstanding", "acasAdjustments", "acasNeuroinclusive", "botha2024", "nimh", "who2025", "zeidan2022", "song2021", "lai2019", "koldas2025", "petty2023"]
 draft: false
 ---
 
-# Understanding Neurodivergence
+## What the words mean
 
-Neurodivergence refers to variations in the human brain regarding sociability, learning, attention, mood, and other mental functions. 
-It's not a deficit or disorder, but rather a different way of experiencing and interacting with the world.
+As stated by Acas (n.d.-c), neurodiversity describes the natural differences in how people's brains behave and process information. A person whose brain works differently from most is called neurodivergent.
 
-## My Journey
+As claimed by Botha et al. (2024), no single person invented the idea. Neurodivergent people developed it together.
 
-As someone who is neurodivergent, I've learned that my brain processes information differently—and that's not just okay, it's valuable.
-The same traits that can make certain tasks challenging also contribute to unique strengths in problem-solving, pattern recognition, and creative thinking.
+Is it a disorder or a difference? Both words are used. Autism and ADHD are formal diagnoses, and they can make life hard. Many people also see them as a different way to think, not a fault to fix. I use both views here.
 
-### In Software Engineering
+## My journey
 
-In my work as a software engineer, neurodivergence has shaped my approach in several ways:
+I am neurodivergent, and I am still learning what that means for me. I wrote these pages to learn in the open. I hope they help other curious people too.
 
-- **Deep Focus**: The ability to hyperfocus on complex problems allows me to work through intricate technical challenges that require sustained attention
-- **Pattern Recognition**: A natural affinity for identifying patterns helps in debugging, architecture design, and code optimization
-- **Systematic Thinking**: A preference for structured, logical approaches aligns well with software development methodologies
-- **Attention to Detail**: Noticing small inconsistencies or edge cases that others might overlook
+I am a software engineer, not a doctor. Nothing here is medical advice.
 
-### Challenges and Adaptations
+## Autism and ADHD
 
-Of course, neurodivergence also comes with challenges. I've developed strategies to work with my brain rather than against it:
+These are the two topics I cover first. Dyslexia may come later.
 
-- **Structured Routines**: Establishing consistent workflows and development environments reduces cognitive load
-- **Documentation**: Writing things down helps manage working memory limitations and provides clarity for future reference
-- **Breaking Down Tasks**: Decomposing large projects into smaller, manageable pieces makes complex work less overwhelming
-- **Tools and Automation**: Leveraging tools like linters, formatters, and automated tests reduces the burden of repetitive tasks
+**[Autism](/about/neurodivergence/autism).** As stated by the World Health Organization (2025), autism is a diverse group of conditions related to the development of the brain. As measured by Zeidan et al. (2022), about 1 in 100 children worldwide are diagnosed with autism.
 
-This website has a tool I use regularly, [Text-to-Speech](/x-to-speech/text) - which works best with the Chrome browser because it comes with the best voices. Usually reading is a slow process because it is sometimes difficult to ingest the information I read. I can become distracted and find it hard to filter out what is important (because I think everything is important). 
+**[ADHD](/about/neurodivergence/adhd).** As stated by the National Institute of Mental Health (n.d.), ADHD involves inattention, hyperactivity and impulsivity. As measured by Song et al. (2021), about 2.6% of adults worldwide have ADHD that began in childhood.
 
-## Why This Matters
+**Both together.** As measured by Lai et al. (2019), about 28% of autistic people also have ADHD.
 
-The tech industry benefits enormously from neurodiversity. Different thinking styles lead to:
+## Why this matters
 
-- More innovative solutions
-- Better consideration of edge cases and accessibility
-- Diverse perspectives on user experience
-- Unique approaches to problem-solving
+Many workplaces and schools are built for one kind of mind. Small changes can open them to more people.
 
-## Creating Inclusive Environments
+As claimed by Koldas et al. (2025), inclusive workplaces keep their employees longer, and those employees are more committed. The review covered 56 studies from 12 countries.
 
-For teams working with neurodivergent individuals:
+As reported by the same review, a lack of awareness is a barrier. Supervisors sometimes blamed the person for social challenges, and this could end in discipline or exclusion.
 
-1. **Clear Communication**: Provide explicit expectations and avoid ambiguous instructions
-2. **Flexible Work Arrangements**: Recognize that productivity patterns may differ from neurotypical norms
-3. **Sensory Considerations**: Be mindful of workspace environments (noise, lighting, layout)
-4. **Strengths-Based Approach**: Focus on what people do well rather than trying to "fix" differences
+## Creating inclusive environments
 
-## Resources
+These points are general. As stated by Acas (n.d.-a), a change that suits one neurodivergent person might not help another person with the same condition. Ask first.
 
-If you're interested in learning more about neurodiversity in tech:
+1. **Be clear.** As reported by Petty et al. (2023), clear instructions were recommended for autistic employees. Clear job expectations and written instructions were named as easy changes to make.
+2. **Be flexible.** As claimed by Koldas et al. (2025), flexible and tailored work arrangements help neurodivergent employees.
+3. **Think about the senses.** As reported by Petty et al. (2023), low-stimulus work spaces were recommended too. Less noise and softer light are examples.
+4. **See strengths and difficulties.** As stated by Acas (n.d.-a), it is important to consider both a person's strengths and the support they need.
+5. **Offer support to everyone.** As stated by Acas (n.d.-b), support for all workers means nobody has to share a diagnosis to get help. A quiet room that anyone can use is one example.
 
-- [Neurodiversity Hub](https://www.neurodiversityhub.org/)
-- [ADHD and Software Development](https://www.additudemag.com/adhd-careers-software-development/)
-- [Autism in Tech](https://www.diversityintech.co.uk/autism-in-tech/)
+## What helps me
 
-## Final Thoughts
+The advice above is general. Every neurodivergent person is different. I wrote about [what helps me](/about/neurodivergence/what-helps-me), and I am still finding out.
 
-Being neurodivergent in tech is both a challenge and an advantage. 
-By understanding how my brain works and creating systems that support my strengths while accommodating my challenges, I've been able to build a successful career doing work I love.
+## Learn more
 
-Neurodiversity isn't something to overcome—it's something to understand, accept, and leverage. 
-The future of technology will be shaped by all kinds of minds, and that diversity will make our solutions stronger.
+[Research and Resources](/about/neurodivergence/research-and-resources) has recent papers in plain English. It also has links to organisations in Ireland and beyond.
+
+## Final thoughts
+
+Different minds need different things. Asking "what helps you?" is a good place to start.

@@ -5,90 +5,62 @@ import matter from "gray-matter";
 const aboutDirectory = path.join(process.cwd(), "src/content/about");
 
 export interface AboutPage {
+  /** Path under /about, such as "neurodivergence/autism". */
   slug: string;
   title: string;
   description: string;
   date: string;
+  reviewed?: string;
   author?: string;
-  tags?: string[];
-  draft?: boolean;
+  tags: string[];
+  draft: boolean;
   icon?: string;
+  references: string[];
   content: string;
 }
 
+const listMarkdownFiles = (directory: string): string[] =>
+  fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) return listMarkdownFiles(fullPath);
+    return entry.name.endsWith(".md") ? [fullPath] : [];
+  });
+
+const toSlug = (filePath: string): string =>
+  path.relative(aboutDirectory, filePath).replace(/\.md$/, "").split(path.sep).join("/");
+
+const readAboutPage = (filePath: string): AboutPage => {
+  const { data, content } = matter(fs.readFileSync(filePath, "utf8"));
+  return {
+    slug: toSlug(filePath),
+    title: data.title,
+    description: data.description,
+    date: data.date,
+    reviewed: data.reviewed,
+    author: data.author,
+    tags: data.tags ?? [],
+    draft: data.draft ?? false,
+    icon: data.icon,
+    references: data.references ?? [],
+    content,
+  };
+};
+
 export function getAllAboutPages(): AboutPage[] {
-  // Check if directory exists, if not return empty array
-  if (!fs.existsSync(aboutDirectory)) {
-    return [];
-  }
+  if (!fs.existsSync(aboutDirectory)) return [];
 
-  const fileNames = fs.readdirSync(aboutDirectory);
-  const allPagesData = fileNames
-    .filter((fileName) => fileName.endsWith(".md"))
-    .map((fileName) => {
-      // Remove ".md" from file name to get slug
-      const slug = fileName.replace(/\.md$/, "");
-
-      // Read markdown file as string
-      const fullPath = path.join(aboutDirectory, fileName);
-      const fileContents = fs.readFileSync(fullPath, "utf8");
-
-      // Use gray-matter to parse the page metadata section
-      const { data, content } = matter(fileContents);
-
-      // Combine the data with the slug and content
-      return {
-        slug,
-        title: data.title,
-        description: data.description,
-        date: data.date,
-        author: data.author,
-        tags: data.tags || [],
-        draft: data.draft || false,
-        icon: data.icon,
-        content,
-      } as AboutPage;
-    })
-    .filter((page) => !page.draft) // Filter out draft pages
-    .sort((a, b) => {
-      // Sort alphabetically by title
-      return a.title.localeCompare(b.title);
-    });
-
-  return allPagesData;
+  return listMarkdownFiles(aboutDirectory)
+    .map(readAboutPage)
+    .filter((page) => !page.draft)
+    .sort((a, b) => a.title.localeCompare(b.title));
 }
 
+// Looks the slug up in the list so a URL can never reach a file outside the folder
 export function getAboutPageBySlug(slug: string): AboutPage | null {
-  try {
-    const fullPath = path.join(aboutDirectory, `${slug}.md`);
-    const fileContents = fs.readFileSync(fullPath, "utf8");
-
-    const { data, content } = matter(fileContents);
-
-    return {
-      slug,
-      title: data.title,
-      description: data.description,
-      date: data.date,
-      author: data.author,
-      tags: data.tags || [],
-      draft: data.draft || false,
-      icon: data.icon,
-      content,
-    } as AboutPage;
-  } catch {
-    return null;
-  }
+  return getAllAboutPages().find((page) => page.slug === slug) ?? null;
 }
 
-export function getAllAboutTags(): string[] {
-  const pages = getAllAboutPages();
-  const tags = pages.flatMap((page) => page.tags || []);
-  // Get unique tags
-  return [...new Set(tags)].sort();
-}
-
-export function getAboutPagesByTag(tag: string): AboutPage[] {
-  const pages = getAllAboutPages();
-  return pages.filter((page) => page.tags?.includes(tag));
+export function getParentAboutPage(slug: string): AboutPage | null {
+  const parentSlug = slug.split("/").slice(0, -1).join("/");
+  return parentSlug ? getAboutPageBySlug(parentSlug) : null;
 }
